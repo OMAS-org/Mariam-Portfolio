@@ -1,17 +1,17 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
-# Netlify preview/static hosting configuration (not deployed yet).
-# Matches static security headers documented in Day-06/architecture-plan.md.
-# Do not publish until all [CONTENT NEEDED] items are resolved and approved.
+# Netlify Next.js App Router configuration.
+# Do not publish until all [CONTENT NEEDED] items are resolved, Supabase
+# environment variables are configured, and the owner approves deployment.
 
 [build]
-  publish = "."
-  command = ""
+  command = "npm run build"
+  publish = ".next"
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'"
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"

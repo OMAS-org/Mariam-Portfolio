@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Mariam Portfolio — Design Tokens
+   Session 2 visual language: "Working Index" (editorial field notes +
+   reference-led portfolio experience). Shared by the preview prototype and
+   the future production site. No component styles live here.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography ----------------------------------------------------------- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono",
+    "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+  --font-arabic: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lg: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
+  --text-2xl: clamp(1.875rem, 1.45rem + 2vw, 3rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem);
+  --text-display: clamp(3.5rem, 13.5vw, 10rem);
+
+  --leading-none: 0.9;
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.05em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.14em;
+
+  /* Spacing, layout, sizing ---------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+  --space-12: 8rem;
+  --space-section: clamp(3.75rem, 8vw, 8rem);
+  --gutter: clamp(1rem, 4.5vw, 2.5rem);
+  --container: 72rem;
+  --measure: 64ch;
+  --measure-narrow: 44ch;
+  --tap-target: 2.75rem;
+  --header-h: 4.5rem;
+  --header-h-compact: 3.5rem;
+  --banner-min-h: 2.5rem;
+  --border-width: 1px;
+  --border-strong: 2px;
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --mark-sm: 1.875rem;
+  --mark-md: 3rem;
+  --mark-lg: 5rem;
+  --mark-xl: 8rem;
+
+  /* Colour — light "Paper" theme ----------------------------------------- */
+  --color-paper: #f4efe5;
+  --color-paper-raised: #fbf8f1;
+  --color-paper-sunk: #eae2d5;
+  --color-ink: #1d1a16;
+  --color-ink-soft: #433d35;
+  --color-muted: #685f54;
+  --color-rule: #d2c8b8;
+  --color-rule-strong: #897b67;
+  --color-accent: #a63d2a;
+  --color-accent-strong: #822c1d;
+  --color-accent-contrast: #fff8f1;
+  --color-accent-soft: #f1dcd3;
+  --color-secondary: #1f5c58;
+  --color-secondary-contrast: #f7f3ec;
+  --color-focus: #0e7c72;
+  --color-scrim: rgba(29, 26, 22, 0.48);
+  --color-header: #f4efe5;
+  --color-grid: rgba(29, 26, 22, 0.045);
+  --color-grid-major: rgba(29, 26, 22, 0.085);
+  --color-shadow: rgba(29, 26, 22, 0.16);
+  --color-shadow-strong: rgba(29, 26, 22, 0.28);
+  --color-glow: rgba(166, 61, 42, 0.1);
+  --color-inverse-ink: #fbf8f1;
+  --color-inverse-paper: #1d1a16;
+
+  /* Shadows --------------------------------------------------------------- */
+  --shadow-paper: 0 1px 0 var(--color-shadow), 0 1.25rem 2.5rem -1.75rem var(--color-shadow-strong);
+  --shadow-lift: 0 1.5rem 3.5rem -1.5rem var(--color-shadow-strong);
+  --shadow-header: 0 0.75rem 2rem -1.5rem var(--color-shadow-strong);
+
+  /* Surface glass & atmospheric tokens (preview & future production) ----- */
+  --color-glass: rgba(251, 248, 241, 0.76);
+  --color-glass-heavy: rgba(251, 248, 241, 0.92);
+  --color-glass-border: rgba(29, 26, 22, 0.14);
+  --color-intro-bg: #151210;
+  --color-intro-surface: #1e1916;
+  --color-intro-ink: #f4efe5;
+  --color-intro-muted: #b5a898;
+  --color-intro-accent: #e17c61;
+  --color-intro-secondary: #83bdb2;
+  --color-intro-grid: rgba(244, 239, 229, 0.045);
+  --color-scrollbar-track: #eae2d5;
+  --color-scrollbar-thumb-a: #a63d2a;
+  --color-scrollbar-thumb-b: #1f5c58;
+  --color-cursor-dot: #a63d2a;
+  --color-cursor-ring: #1f5c58;
+  --navbar-w: 50rem;
+  --navbar-h: 4.375rem;
+  --navbar-rail-w: 4.375rem;
+  --navbar-rail-h: 27.5rem;
+  --navbar-top: 1.25rem;
+  --cursor-size: 0.625rem;
+  --cursor-ring-size: 2rem;
+  --cursor-size-active: 0.875rem;
+  --cursor-ring-active: 2.875rem;
+  --dur-carousel: 32s;
+  --dur-nav-morph: 2s;
+  --ease-nav-morph: cubic-bezier(0.68, -0.1, 0.265, 1.1);
+
+  /* Motion ---------------------------------------------------------------- */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  --dur-4: 600ms;
+  --dur-5: 900ms;
+  --dur-intro: 1100ms;
+  --dur-ripple: 3900ms;
+  --dur-type: 900ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Layers ---------------------------------------------------------------- */
+  --z-base: 0;
+  --z-canvas: -1;
+  --z-content: 1;
+  --z-sticky-cue: 5;
+  --z-back-to-top: 80;
+  --z-header: 1000;
+  --z-rail: 90;
+  --z-drawer: 200;
+  --z-drawer-toggle: 210;
+  --z-skip: 1100;
+  --z-intro: 1200;
+  --z-cursor: 2000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-paper: #171512;
+  --color-paper-raised: #211e1a;
+  --color-paper-sunk: #100e0c;
+  --color-ink: #f2eadc;
+  --color-ink-soft: #cfc5b6;
+  --color-muted: #a79b8a;
+  --color-rule: #3a342d;
+  --color-rule-strong: #756a5d;
+  --color-accent: #e17c61;
+  --color-accent-strong: #f0967d;
+  --color-accent-contrast: #1b1310;
+  --color-accent-soft: #3a241e;
+  --color-secondary: #83bdb2;
+  --color-secondary-contrast: #10201e;
+  --color-focus: #0e7c72;
+  --color-scrim: rgba(8, 7, 6, 0.68);
+  --color-header: #171512;
+  --color-glass: rgba(33, 30, 26, 0.72);
+  --color-glass-heavy: rgba(23, 21, 18, 0.92);
+  --color-glass-border: rgba(242, 234, 220, 0.14);
+  --color-scrollbar-track: #100e0c;
+  --color-scrollbar-thumb-a: #e17c61;
+  --color-scrollbar-thumb-b: #83bdb2;
+  --color-cursor-dot: #e17c61;
+  --color-cursor-ring: #83bdb2;
+  --color-grid: rgba(242, 234, 220, 0.045);
+  --color-grid-major: rgba(242, 234, 220, 0.085);
+  --color-shadow: rgba(0, 0, 0, 0.36);
+  --color-shadow-strong: rgba(0, 0, 0, 0.56);
+  --color-glow: rgba(225, 124, 97, 0.12);
+  --color-inverse-ink: #171512;
+  --color-inverse-paper: #f2eadc;
+}

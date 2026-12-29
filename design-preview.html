@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Non-production design preview for Mariam Sayed's portfolio. Confirmed facts only; unknown content is marked [CONTENT NEEDED].">
+  <title>Mariam Sayed — Portfolio design preview</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/design-preview.css">
+  <script src="js/design-preview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Inline SVG sprite: original mark and icon set, currentColor only. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="mark-mariam" viewBox="0 0 48 48">
+      <path d="M7 5h24l12 12v26H7z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M31 5v12h12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 23h20M14 29h20M14 35h11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="34" cy="35" r="2.4" fill="var(--color-accent)"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></symbol>
+    <symbol id="icon-linktree" viewBox="0 0 24 24"><path d="M12 3v18M6.5 8.5 12 14l5.5-5.5M6 14h12M8.5 4.5 12 8l3.5-3.5"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M11 16h8"/></symbol>
+  </svg>
+
+  <!-- Matrix / Binary typography intro: appears on every fresh page load.
+       No Skip button, no Replay button, no Escape dismissal. -->
+  <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-sub">
+    <canvas class="intro__rain" id="binary-rain" aria-hidden="true"></canvas>
+    <div class="intro__vignette" aria-hidden="true"></div>
+    <div class="intro__frame">
+      <div class="intro__top">
+        <span class="intro__brand">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+          <span>01001101 · Mariam Sayed</span>
+        </span>
+        <span class="intro__meta">FCAI · Cairo University</span>
+      </div>
+
+      <div class="intro__center">
+        <p class="intro__hello" data-decode="Hello">Hello</p>
+        <h2 class="intro__title" id="intro-title" data-decode="Mariam Sayed">Mariam Sayed</h2>
+        <p class="intro__binary-line" aria-hidden="true">01001000 01100101 01101100 01101100 01101111 · 01001101 01100001 01110010 01101001 01100001 01101101</p>
+
+        <button class="intro__open" id="intro-open" type="button" aria-label="Open the portfolio of Mariam Sayed">
+          <span class="intro__open-ring" aria-hidden="true"></span>
+          <span class="intro__open-text">Open the portfolio</span>
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </button>
+      </div>
+
+      <div class="intro__bottom">
+        <span class="intro__note" id="intro-sub">Design preview · placeholders marked [CONTENT NEEDED]</span>
+        <span class="intro__meta">Press Enter or click to open</span>
+      </div>
+    </div>
+  </dialog>
+
+  <aside class="preview-banner" aria-label="Preview notice">
+    <div class="preview-banner__inner">
+      <p class="preview-banner__label">
+        <span class="preview-banner__dot" aria-hidden="true"></span>
+        Design preview — not production
+      </p>
+      <div class="preview-banner__actions">
+        <button class="text-btn" type="button" id="field-toggle" aria-pressed="false">Pause field</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive ambient background canvas -->
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reference-led floating glass pill navbar that morphs into a right vertical icon rail on scroll -->
+  <nav class="navbar hidden-nav" id="navbar" aria-label="Primary navigation">
+    <div class="nav-container">
+      <a href="#top" class="nav-logo" id="brand-link" aria-label="Mariam Sayed — back to top">
+        <svg class="mark nav-logo__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+        <span>Mariam Sayed</span>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link" data-section="about">
+          <span class="nav-text">About</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-user"/></svg>
+        </a>
+        <a href="#skills" class="nav-link" data-section="skills">
+          <span class="nav-text">Skills</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-layers"/></svg>
+        </a>
+        <a href="#projects" class="nav-link" data-section="projects">
+          <span class="nav-text">Projects</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-folder"/></svg>
+        </a>
+        <a href="#timeline" class="nav-link" data-section="timeline">
+          <span class="nav-text">Timeline</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-briefcase"/></svg>
+        </a>
+        <a href="#contact" class="nav-link" data-section="contact">
+          <span class="nav-text">Contact</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg>
+        </a>
+
+        <button type="button" id="theme-toggle" class="theme-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="nav-text" aria-hidden="true">Theme</span>
+          <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-sun"/></svg>
+          <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Custom cursor follower (fine-pointer desktop only, native fallback on touch & reduced motion) -->
+  <div class="cursor-follower" id="cursor" aria-hidden="true"></div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__status">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            Open to Internships
+          </p>
+
+          <h1 class="hero__title" id="hero-title">Mariam Sayed<span class="hero__title-dot" aria-hidden="true">.</span></h1>
+
+          <p class="hero__rotator" aria-hidden="true">
+            <span class="hero__rotator-prefix">01 //</span>
+            <span class="hero__rotator-text" id="rotator-text">Computer Science student</span>
+            <span class="hero__caret"></span>
+          </p>
+
+          <p class="hero__identity">Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.</p>
+
+          <div class="hero__socials" aria-label="Social links (placeholders pending confirmed URLs)">
+            <button type="button" class="social-link is-pending" aria-disabled="true" disabled title="LinkedIn URL: [CONTENT NEEDED]">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg>
+              <span>LinkedIn</span>
+              <span class="sr-only">(placeholder — URL pending)</span>
+            </button>
+            <button type="button" class="social-link is-pending" aria-disabled="true" disabled title="GitHub URL: [CONTENT NEEDED]">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+              <span>GitHub</span>
+              <span class="sr-only">(placeholder — URL pending)</span>
+            </button>
+            <button type="button" class="social-link is-pending" aria-disabled="true" disabled title="Linktree URL: [CONTENT NEEDED]">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-linktree"/></svg>
+              <span>Linktree</span>
+              <span class="sr-only">(placeholder — URL pending)</span>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              Explore Projects
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"/></svg>
+            </a>
+            <button class="btn btn--ghost is-pending" type="button" aria-disabled="true" disabled title="CV PDF file: [CONTENT NEEDED]">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-download"/></svg>
+              Download CV
+            </button>
+          </div>
+          <p class="hero__placeholder-note">Social links and CV remain placeholders until Mariam supplies verified URLs and PDF file.</p>
+        </div>
+
+        <div class="hero__plate-wrap">
+          <figure class="portrait-plate">
+            <span class="slip slip--one">CS Student</span>
+            <span class="slip slip--two">Open to Internships</span>
+            <span class="slip slip--three">FCAI · Cairo University</span>
+            <div class="portrait-plate__frame">
+              <span class="portrait-plate__meta"><span>Portrait</span><span>[CONTENT NEEDED]</span></span>
+              <svg class="portrait-plate__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+              <span class="portrait-plate__arabic" lang="ar" aria-hidden="true">م</span>
+            </div>
+            <figcaption class="portrait-plate__caption">
+              <span>Photo &amp; alt text: [CONTENT NEEDED]</span>
+              <span>Plate 4:5</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container hero__footer">
+        <a class="scroll-cue" href="#about">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"/></svg>
+          <span>Continue to About</span>
+        </a>
+        <span class="scroll-cue__range" aria-hidden="true">Index 00—05</span>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">01 — About</p>
+          <h2 class="section-title" id="about-title">About</h2>
+          <p class="section-aside">Confirmed facts only. Narrative, interests, and experience stay marked [CONTENT NEEDED] until Mariam supplies them.</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-lead">
+            <p class="about-lead__copy"><strong>Mariam Sayed</strong> is a Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.</p>
+            <dl class="fact-ledger">
+              <div><dt>Name</dt><dd>Mariam Sayed</dd></div>
+              <div><dt>Status</dt><dd>Open to Internships</dd></div>
+              <div><dt>Study</dt><dd>Computer Science, Faculty of Computers and Artificial Intelligence, Cairo University</dd></div>
+              <div><dt>Year / focus</dt><dd><span class="needs">[CONTENT NEEDED]</span></dd></div>
+              <div><dt>Languages</dt><dd><span class="needs">[CONTENT NEEDED]</span></dd></div>
+            </dl>
+          </div>
+
+          <article class="paper-card about-note" aria-label="Narrative fields awaiting content">
+            <h3 class="card-label">Personal introduction</h3>
+            <p class="placeholder-copy"><span class="needs">[CONTENT NEEDED]</span></p>
+            <hr class="rule">
+            <h3 class="card-label">Areas of interest &amp; focus</h3>
+            <p class="placeholder-copy"><span class="needs">[CONTENT NEEDED]</span></p>
+            <p class="card-foot">Preview note: the card is intentionally unfinished so no invented biography can be mistaken for real copy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sunk" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">02 — Skills</p>
+          <h2 class="section-title" id="skills-title">Skills &amp; tools</h2>
+          <p class="section-aside">Grouped continuous horizontal carousels echoing the reference portfolio. No skills are invented; all entries remain placeholders until confirmed.</p>
+        </header>
+
+        <div class="skills-groups">
+          <!-- Group 1: Scroll Left -->
+          <div class="skills-group" aria-labelledby="skills-group-1">
+            <div class="skills-group__head">
+              <span class="skills-group__num" aria-hidden="true">01</span>
+              <h3 class="skills-group__title" id="skills-group-1">Category 01 — [CONTENT NEEDED]</h3>
+            </div>
+            <div class="skills-carousel-wrapper">
+              <div class="skills-carousel-track scroll-left">
+                <div class="skills-slide">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-code"/></svg>[CONTENT NEEDED] Skill 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Skill 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-code"/></svg>[CONTENT NEEDED] Skill 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Skill 04</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Skill 05</span>
+                </div>
+                <div class="skills-slide" aria-hidden="true">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-code"/></svg>[CONTENT NEEDED] Skill 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Skill 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-code"/></svg>[CONTENT NEEDED] Skill 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Skill 04</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Skill 05</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: Scroll Right -->
+          <div class="skills-group" aria-labelledby="skills-group-2">
+            <div class="skills-group__head">
+              <span class="skills-group__num" aria-hidden="true">02</span>
+              <h3 class="skills-group__title" id="skills-group-2">Category 02 — [CONTENT NEEDED]</h3>
+            </div>
+            <div class="skills-carousel-wrapper">
+              <div class="skills-carousel-track scroll-right">
+                <div class="skills-slide">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Tool 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Tool 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-folder"/></svg>[CONTENT NEEDED] Tool 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Tool 04</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-code"/></svg>[CONTENT NEEDED] Tool 05</span>
+                </div>
+                <div class="skills-slide" aria-hidden="true">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Tool 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Tool 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-folder"/></svg>[CONTENT NEEDED] Tool 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Tool 04</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-code"/></svg>[CONTENT NEEDED] Tool 05</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Scroll Left (slower) -->
+          <div class="skills-group" aria-labelledby="skills-group-3">
+            <div class="skills-group__head">
+              <span class="skills-group__num" aria-hidden="true">03</span>
+              <h3 class="skills-group__title" id="skills-group-3">Category 03 — [CONTENT NEEDED]</h3>
+            </div>
+            <div class="skills-carousel-wrapper">
+              <div class="skills-carousel-track scroll-left scroll-slow">
+                <div class="skills-slide">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Concept 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Concept 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Concept 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#icon-code"/></svg>[CONTENT NEEDED] Concept 04</span>
+                </div>
+                <div class="skills-slide" aria-hidden="true">
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-terminal"/></svg>[CONTENT NEEDED] Concept 01</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-layers"/></svg>[CONTENT NEEDED] Concept 02</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-chip"/></svg>[CONTENT NEEDED] Concept 03</span>
+                  <span class="skill-pill"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-code"/></svg>[CONTENT NEEDED] Concept 04</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-note">Preview note: hover or focus pauses each carousel. Under prefers-reduced-motion, tracks display as calm static rows.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">03 — Projects</p>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-aside">Real, verified work only. Each card displays media, title, concise metadata, and action buttons only when real destinations exist.</p>
+        </header>
+
+        <div class="specimen-banner">
+          <strong>Specimen data</strong>
+          <span>No project title, stack, link, or file below is real. Production cards render only actions that have verified destinations from data/projects.json.</span>
+        </div>
+
+        <article class="paper-card project-featured" aria-labelledby="featured-title">
+          <figure class="specimen-art project-featured__media">
+            <div class="specimen-art__frame">
+              <span class="specimen-art__num">01</span>
+              <span>Project image<br>[CONTENT NEEDED]</span>
+            </div>
+          </figure>
+          <div class="project-featured__body">
+            <p class="project-index">Featured · 01</p>
+            <h3 class="project-title" id="featured-title">[CONTENT NEEDED] Project title</h3>
+            <dl class="project-meta">
+              <div><dt>Role</dt><dd>[CONTENT NEEDED]</dd></div>
+              <div><dt>Stack</dt><dd>[CONTENT NEEDED]</dd></div>
+              <div><dt>Year</dt><dd>[CONTENT NEEDED]</dd></div>
+            </dl>
+            <div class="project-actions" aria-label="Action slots (hidden in production when unavailable)">
+              <button class="btn btn--primary is-pending" type="button" aria-disabled="true" disabled title="Shown when a verified repository URL is supplied">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+                Repository
+              </button>
+              <button class="btn btn--ghost is-pending" type="button" aria-disabled="true" disabled title="Shown when an approved file is hosted locally">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-download"/></svg>
+                Download
+              </button>
+              <button class="btn btn--ghost is-pending" type="button" aria-disabled="true" disabled title="Shown when a verified live URL is supplied">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg>
+                Live Demo
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article class="paper-card project-card" aria-labelledby="project-two-title">
+            <figure class="specimen-art project-card__media">
+              <div class="specimen-art__frame">
+                <span class="specimen-art__num">02</span>
+                <span>Project image<br>[CONTENT NEEDED]</span>
+              </div>
+            </figure>
+            <div class="project-card__body">
+              <p class="project-index">Project · 02</p>
+              <h3 class="project-title" id="project-two-title">[CONTENT NEEDED] Project title</h3>
+              <div class="tech-row">
+                <span class="tech">Stack · [CONTENT NEEDED]</span>
+                <span class="tech">Year · [CONTENT NEEDED]</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn--primary is-pending" type="button" aria-disabled="true" disabled title="Shown when a verified repository URL is supplied">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+                  Repository
+                </button>
+                <button class="btn btn--ghost is-pending" type="button" aria-disabled="true" disabled title="Shown when a verified live URL is supplied">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg>
+                  Live Demo
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper-card project-card" aria-labelledby="project-three-title">
+            <figure class="specimen-art project-card__media">
+              <div class="specimen-art__frame">
+                <span class="specimen-art__num">03</span>
+                <span>Project image<br>[CONTENT NEEDED]</span>
+              </div>
+            </figure>
+            <div class="project-card__body">
+              <p class="project-index">Project · 03</p>
+              <h3 class="project-title" id="project-three-title">[CONTENT NEEDED] Project title</h3>
+              <div class="tech-row">
+                <span class="tech">Stack · [CONTENT NEEDED]</span>
+                <span class="tech">Year · [CONTENT NEEDED]</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn--primary is-pending" type="button" aria-disabled="true" disabled title="Shown when a verified repository URL is supplied">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+                  Repository
+                </button>
+                <button class="btn btn--ghost is-pending" type="button" aria-disabled="true" disabled title="Shown when an approved file is hosted locally">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-download"/></svg>
+                  Download
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="paper-card project-archive" aria-labelledby="archive-title">
+          <h3 class="project-archive__title" id="archive-title">Archive &amp; downloads</h3>
+          <div class="archive-list">
+            <div class="archive-row">
+              <span class="archive-row__num" aria-hidden="true">A1</span>
+              <div>
+                <h4>[CONTENT NEEDED] Short project title</h4>
+                <div class="tech-row">
+                  <span class="tech">Stack · [CONTENT NEEDED]</span>
+                  <span class="tech">Year · [CONTENT NEEDED]</span>
+                </div>
+              </div>
+            </div>
+            <div class="archive-row">
+              <span class="archive-row__num" aria-hidden="true">A2</span>
+              <div>
+                <h4>[CONTENT NEEDED] Short project title</h4>
+                <div class="tech-row">
+                  <span class="tech">Stack · [CONTENT NEEDED]</span>
+                  <span class="tech">Year · [CONTENT NEEDED]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="archive-foot">Action buttons appear only when real URLs or approved local files exist. No detail dialogs or separate project pages.</p>
+        </article>
+
+        <!-- GitHub CTA at the end of Projects -->
+        <aside class="paper-card github-cta" aria-labelledby="github-cta-title">
+          <div class="github-cta__copy">
+            <p class="project-index">GitHub · Placeholder destination</p>
+            <h3 class="github-cta__title" id="github-cta-title">More work on GitHub</h3>
+            <p class="github-cta__note">Destination URL pending: <span class="needs">[CONTENT NEEDED]</span></p>
+          </div>
+          <button type="button" class="btn btn--primary is-pending" aria-disabled="true" disabled title="GitHub profile URL: [CONTENT NEEDED]">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+            Visit GitHub
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--sunk" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">04 — Experience</p>
+          <h2 class="section-title" id="timeline-title">Experience &amp; timeline</h2>
+          <p class="section-aside">Publish only confirmed roles, education, leadership, or activities. If nothing is real yet, omit the section rather than filling it.</p>
+        </header>
+
+        <div class="timeline">
+          <article class="timeline__item">
+            <div class="timeline__marker" aria-hidden="true">01</div>
+            <div class="paper-card timeline__card">
+              <p class="timeline__date">[CONTENT NEEDED] — [CONTENT NEEDED]</p>
+              <h3 class="timeline__role">[CONTENT NEEDED] Role or programme</h3>
+              <p class="timeline__org">[CONTENT NEEDED] Organization · Location</p>
+              <ul class="timeline__list">
+                <li>[CONTENT NEEDED] Scope, responsibility, or verified result.</li>
+                <li>[CONTENT NEEDED] One more factual detail, if useful.</li>
+              </ul>
+              <div class="tech-row"><span class="tech">Stack / methods · [CONTENT NEEDED]</span></div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <div class="timeline__marker" aria-hidden="true">02</div>
+            <div class="paper-card timeline__card">
+              <p class="timeline__date">[CONTENT NEEDED] — [CONTENT NEEDED]</p>
+              <h3 class="timeline__role">[CONTENT NEEDED] Role or programme</h3>
+              <p class="timeline__org">[CONTENT NEEDED] Organization · Location</p>
+              <ul class="timeline__list">
+                <li>[CONTENT NEEDED] Scope, responsibility, or verified result.</li>
+                <li>[CONTENT NEEDED] One more factual detail, if useful.</li>
+              </ul>
+              <div class="tech-row"><span class="tech">Stack / methods · [CONTENT NEEDED]</span></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-note">Timeline specimen: dates, organizations, roles, and outcomes are placeholders. Confirm or delete every entry before launch.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <header class="section-head">
+            <p class="section-kicker">05 — Contact</p>
+            <h2 class="section-title" id="contact-title">Contact</h2>
+            <p class="section-aside">Direct channels only. No form ships without a real delivery mechanism and privacy review.</p>
+          </header>
+          <p class="contact-prompt">Preferred contact method and how to address Mariam Sayed: <span class="needs">[CONTENT NEEDED]</span></p>
+        </div>
+
+        <div>
+          <ul class="contact-list" aria-label="Contact channels awaiting confirmed details">
+            <li class="paper-card contact-row is-pending">
+              <span class="contact-row__label">Email</span>
+              <span class="contact-row__value"><span class="needs">[CONTENT NEEDED]</span></span>
+              <span class="contact-row__kind">Public address</span>
+            </li>
+            <li class="paper-card contact-row is-pending">
+              <span class="contact-row__label">GitHub</span>
+              <span class="contact-row__value"><span class="needs">[CONTENT NEEDED]</span></span>
+              <span class="contact-row__kind">Profile URL</span>
+            </li>
+            <li class="paper-card contact-row is-pending">
+              <span class="contact-row__label">LinkedIn</span>
+              <span class="contact-row__value"><span class="needs">[CONTENT NEEDED]</span></span>
+              <span class="contact-row__kind">Profile URL</span>
+            </li>
+            <li class="paper-card contact-row is-pending">
+              <span class="contact-row__label">Linktree</span>
+              <span class="contact-row__value"><span class="needs">[CONTENT NEEDED]</span></span>
+              <span class="contact-row__kind">Profile URL</span>
+            </li>
+            <li class="paper-card contact-row is-pending">
+              <span class="contact-row__label">CV / résumé</span>
+              <span class="contact-row__value"><span class="needs">[CONTENT NEEDED]</span></span>
+              <span class="contact-row__kind">PDF · link after approval</span>
+            </li>
+          </ul>
+          <p class="contact-note">No contact details are confirmed yet. Every channel stays pending and marked [CONTENT NEEDED] until real values are supplied.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sunk" id="style-notes" aria-labelledby="style-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">Preview — Style tile</p>
+          <h2 class="section-title" id="style-title">Design specimen notes</h2>
+          <p class="section-aside">Preview-only documentation demonstrating the revised tokens and visual identity. Does not ship in production.</p>
+        </header>
+
+        <div class="style-grid">
+          <article class="paper-card style-card">
+            <p class="card-label">Palette</p>
+            <h3>Warm paper, ink, terracotta &amp; teal</h3>
+            <p>Mariam Sayed's palette pairs warm editorial paper and deep ink with terracotta primary accents and muted teal secondary accents — carried through the binary intro, navbar, background field, cursor, and scrollbar.</p>
+            <div class="swatches">
+              <div class="swatch swatch--paper">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Paper</span>
+                <span class="swatch__value" data-token="--color-paper">#f4efe5</span>
+              </div>
+              <div class="swatch swatch--raised">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Raised</span>
+                <span class="swatch__value" data-token="--color-paper-raised">#fbf8f1</span>
+              </div>
+              <div class="swatch swatch--ink">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Ink</span>
+                <span class="swatch__value" data-token="--color-ink">#1d1a16</span>
+              </div>
+              <div class="swatch swatch--muted">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Muted</span>
+                <span class="swatch__value" data-token="--color-muted">#685f54</span>
+              </div>
+              <div class="swatch swatch--accent">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Accent</span>
+                <span class="swatch__value" data-token="--color-accent">#a63d2a</span>
+              </div>
+              <div class="swatch swatch--secondary">
+                <span class="swatch__chip"></span>
+                <span class="swatch__name">Secondary</span>
+                <span class="swatch__value" data-token="--color-secondary">#1f5c58</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper-card style-card">
+            <p class="card-label">Typography</p>
+            <h3>Serif display, sans body, mono binary labels</h3>
+            <p>Zero external font requests. Reliable system stacks pair editorial serif display headings with clean sans prose and monospace binary/metadata cues.</p>
+            <div class="type-specimen">
+              <div class="type-specimen__display">Mariam Sayed.</div>
+              <p class="type-specimen__body">Body copy uses a neutral system sans stack. Display titles use a serif stack; metadata, badges, and binary accents use monospace.</p>
+              <div class="type-specimen__mono">01001101 · Open to Internships · [CONTENT NEEDED]</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div>
+        <a class="brand" href="#top" aria-label="Mariam Sayed — back to top">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+          <span class="brand__text">
+            <span class="brand__name">Mariam Sayed</span>
+            <span class="brand__sub">Portfolio</span>
+          </span>
+        </a>
+        <p class="site-footer__identity">Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.</p>
+      </div>
+      <p class="site-footer__meta">Design preview only — revised<br>Not for publication · [CONTENT NEEDED] items remain unverified</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg>
+  </button>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4efe5">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="Mariam — Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.">
+  <title>Mariam — Portfolio</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Inline SVG sprite: original folded-folio mark and icons using currentColor. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="mark-mariam" viewBox="0 0 48 48">
+      <path d="M7 5h24l12 12v26H7z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M31 5v12h12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 23h20M14 29h20M14 35h11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="34" cy="35" r="2.4" fill="var(--color-accent)"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/></symbol>
+  </svg>
+
+  <!-- Native modal intro cover (keyboard accessible, Esc/skip supported, reduced-motion bypassed). -->
+  <dialog class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro__frame">
+      <div class="intro__top">
+        <span class="intro__brand">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+          <span>Mariam / Working index</span>
+        </span>
+        <span class="intro__meta">Portfolio</span>
+      </div>
+
+      <button class="intro__open" id="intro-open" type="button" aria-label="Open Mariam's portfolio">
+        <svg class="mark mark--xl" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+        <span class="intro__title" id="intro-title">Mariam</span>
+        <span class="intro__prompt">
+          Open the index
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </span>
+      </button>
+
+      <div class="intro__bottom">
+        <span class="intro__meta">Esc closes</span>
+        <button class="intro__skip" id="intro-skip" type="button">Skip intro</button>
+      </div>
+    </div>
+  </dialog>
+
+  <canvas class="margin-field" id="margin-field" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" id="brand-link" href="#top" aria-label="Mariam — back to top">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+        <span class="brand__text">
+          <span class="brand__name">Mariam</span>
+          <span class="brand__sub">Working index</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a class="nav-link" href="#about" data-section="about"><span class="nav-link__num" aria-hidden="true">01</span><span>About</span></a></li>
+          <li><a class="nav-link" href="#projects" data-section="projects"><span class="nav-link__num" aria-hidden="true">02</span><span>Projects</span></a></li>
+          <li><a class="nav-link" href="#contact" data-section="contact"><span class="nav-link__num" aria-hidden="true">03</span><span>Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-sun"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+        </button>
+
+        <details class="mobile-nav" id="mobile-nav">
+          <summary class="icon-btn mobile-nav__toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-controls="mobile-menu">
+            <span class="mobile-nav__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <div class="mobile-nav__panel" id="mobile-menu">
+            <p class="mobile-nav__eyebrow">Index</p>
+            <nav aria-label="Mobile primary">
+              <ul class="mobile-nav__links">
+                <li><a class="mobile-nav__link" href="#about" data-section="about"><span aria-hidden="true">01</span><span>About</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg></a></li>
+                <li><a class="mobile-nav__link" href="#projects" data-section="projects"><span aria-hidden="true">02</span><span>Projects</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg></a></li>
+                <li><a class="mobile-nav__link" href="#contact" data-section="contact"><span aria-hidden="true">03</span><span>Contact</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg></a></li>
+              </ul>
+            </nav>
+            <div class="mobile-nav__foot">
+              <button class="text-btn mobile-nav__theme" type="button" data-theme-toggle>Switch to dark theme</button>
+              <p class="mobile-nav__identity">Mariam — Computer Science student at FCAI, Cairo University. Egyptian · 21.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <aside class="margin-index" id="margin-index" aria-label="Section index" hidden>
+    <p class="margin-index__label">Index</p>
+    <ol>
+      <li><a class="margin-index__link" href="#about" data-section="about"><span>01</span>About</a></li>
+      <li><a class="margin-index__link" href="#projects" data-section="projects"><span>02</span>Projects</a></li>
+      <li><a class="margin-index__link" href="#contact" data-section="contact"><span>03</span>Contact</a></li>
+    </ol>
+  </aside>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Portfolio · Working index</p>
+          <h1 class="hero__title" id="hero-title">Mariam<span class="hero__title-dot" aria-hidden="true">.</span></h1>
+          <p class="hero__identity">Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.</p>
+          <p class="hero__facts">
+            <span>Egyptian</span>
+            <span aria-hidden="true">·</span>
+            <span>21 years old</span>
+            <span aria-hidden="true">·</span>
+            <span>Cairo University</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              View projects
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">01 — About</p>
+          <h2 class="section-title" id="about-title">About</h2>
+          <p class="section-aside">Confirmed background only. Additional biography, focus areas, and skills remain pending.</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="paper-card">
+            <p><strong>Mariam</strong> is a 21-year-old Egyptian Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University.</p>
+            <dl class="fact-ledger">
+              <div><dt>Name</dt><dd>Mariam</dd></div>
+              <div><dt>Age</dt><dd>21</dd></div>
+              <div><dt>Nationality</dt><dd>Egyptian</dd></div>
+              <div><dt>Study</dt><dd>Computer Science, FCAI, Cairo University</dd></div>
+              <div><dt>Focus / Year</dt><dd><span class="needs">[CONTENT NEEDED]</span></dd></div>
+            </dl>
+          </div>
+          <div class="paper-card">
+            <p class="contact-row__label">Personal introduction</p>
+            <p><span class="needs">[CONTENT NEEDED]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sunk" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">02 — Projects</p>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-aside">Loaded dynamically from <code>data/projects.json</code>. Only verified, approved projects are published here.</p>
+        </header>
+
+        <p class="project-status" id="project-status" role="status" aria-live="polite">
+          No published projects yet. Real entries will appear here once supplied and approved.
+        </p>
+
+        <ol class="project-list" id="project-featured-list" aria-label="Featured projects"></ol>
+        <ol class="project-list project-list--grid" id="project-standard-list" aria-label="Standard projects"></ol>
+        <ol class="project-list project-list--archive" id="project-archive-list" aria-label="Archive projects"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <header class="section-head">
+            <p class="section-kicker">03 — Contact</p>
+            <h2 class="section-title" id="contact-title">Contact</h2>
+            <p class="section-aside">Direct channels only. No form ships without an approved delivery mechanism.</p>
+          </header>
+        </div>
+
+        <ul class="contact-list" aria-label="Contact channels">
+          <li class="paper-card contact-row">
+            <span class="contact-row__label">Email</span>
+            <span class="needs">[CONTENT NEEDED]</span>
+          </li>
+          <li class="paper-card contact-row">
+            <span class="contact-row__label">GitHub</span>
+            <span class="needs">[CONTENT NEEDED]</span>
+          </li>
+          <li class="paper-card contact-row">
+            <span class="contact-row__label">LinkedIn</span>
+            <span class="needs">[CONTENT NEEDED]</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <a class="brand" href="#top" aria-label="Mariam — back to top">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#mark-mariam"/></svg>
+        <span class="brand__text">
+          <span class="brand__name">Mariam</span>
+          <span class="brand__sub">Working index</span>
+        </span>
+      </a>
+      <p class="site-footer__meta">Computer Science student · FCAI, Cairo University</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"/></svg>
+  </button>
+
+  <dialog class="detail-dialog" id="project-detail" aria-labelledby="detail-title">
+    <div class="detail-dialog__head">
+      <div>
+        <p class="project-entry__index" id="detail-kicker">Project</p>
+        <h2 class="project-entry__title" id="detail-title"></h2>
+      </div>
+      <button class="icon-btn" type="button" id="detail-close" aria-label="Close project detail">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="detail-dialog__body" id="detail-body"></div>
+  </dialog>
+
+  <!-- Reusable project-card template cloned via DOM APIs (never innerHTML). -->
+  <template id="project-card-template">
+    <li>
+      <article class="project-entry">
+        <figure class="project-entry__media" hidden>
+          <img alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="project-entry__body">
+          <p class="project-entry__index" aria-hidden="true"></p>
+          <h3 class="project-entry__title"></h3>
+          <p class="project-entry__summary"></p>
+          <dl class="project-entry__meta" hidden></dl>
+          <ul class="project-entry__stack" aria-label="Technologies" hidden></ul>
+          <div class="project-entry__actions" hidden></div>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Mariam Portfolio — Layout Styles
+   Page container, header, hero grid, section rhythm, margin rail, footer.
+   Consumes tokens from css/tokens.css only.
+   ========================================================================== */
+
+.container {
+  width: min(100% - (2 * var(--gutter)), var(--container));
+  margin-inline: auto;
+}
+
+/* Site header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-header);
+  border-bottom: var(--border-width) solid var(--color-rule);
+  transition: box-shadow var(--dur-2) var(--ease-standard);
+}
+
+.site-header.is-compact {
+  box-shadow: var(--shadow-header);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100% - (2 * var(--gutter)), var(--container));
+  height: var(--header-h);
+  margin-inline: auto;
+  transition: height var(--dur-3) var(--ease-out);
+}
+
+.site-header.is-compact .site-header__inner {
+  height: var(--header-h-compact);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.margin-index {
+  display: none;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) var(--space-6);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Sections */
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  border-top: var(--border-width) solid var(--color-rule);
+}
+
+.section--sunk {
+  background-color: var(--color-paper-sunk);
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-rule);
+}
+
+/* About & Contact grids */
+.about-grid,
+.contact-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Project layout containers */
+.project-list {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.project-list--grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.project-list--archive {
+  display: grid;
+  gap: 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--border-width) solid var(--color-rule);
+  background: var(--color-paper-raised);
+  padding-block: var(--space-8);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}

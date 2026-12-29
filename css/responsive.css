@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Mariam Portfolio — Responsive Styles (mobile-first)
+   Breakpoints are content-driven and consume tokens from css/tokens.css.
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .project-list--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-entry--featured {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .site-footer__meta {
+    text-align: right;
+  }
+}
+
+@media (min-width: 60rem) {
+  .site-nav {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .section-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+  }
+
+  .section-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (min-width: 90rem) {
+  .site-header.is-railed .site-nav {
+    display: none;
+  }
+
+  .margin-index {
+    position: fixed;
+    top: 50%;
+    left: var(--space-5);
+    z-index: var(--z-rail);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transform: translateY(-50%);
+  }
+
+  .margin-index__label {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .margin-index__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .margin-index__link.is-active,
+  .margin-index__link:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-entry:not(.project-entry--archive):hover {
+    border-color: var(--color-rule-strong);
+  }
+
+  .back-to-top:hover {
+    border-color: var(--color-ink);
+    color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

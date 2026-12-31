@@ -47,7 +47,7 @@ Personal portfolio and full-stack Content Management System for **Mariam Sayed**
 
 ## Architecture & Documentation
 
-- Final Report: [`docs/final-project/FINAL-PROJECT-REPORT.md`](docs/final-project/FINAL-PROJECT-REPORT.md)
+- Final Report: [`docs/final-project/FINAL-PROJECT-REPORT.md`](docs/final-project/FINAL-PROJECT-REPORT.md) & [`docs/final-project/FINAL-PROJECT-REPORT.pdf`](docs/final-project/FINAL-PROJECT-REPORT.pdf)
 - Presentation: [`docs/final-project/Mariam-Sayed-Portfolio-Presentation.pptx`](docs/final-project/Mariam-Sayed-Portfolio-Presentation.pptx)
 - Supabase Migrations: [`supabase/migrations/`](supabase/migrations/)
 

@@ -1,300 +1,238 @@
 # Final Project Report — Mariam Sayed Portfolio
 
 **Project:** Mariam Sayed Portfolio & Full-Stack CMS  
-**Repository:** `https://github.com/EngOmarAbd-Elaziz/Mariam-Portfolio`  
-**Stack:** Next.js 15 (App Router), React 19, TypeScript (Strict), Supabase (PostgreSQL, Auth, Storage, RLS), Recharts, Custom CSS Design Tokens  
+**Repository:** `https://github.com/OMAS-org/Mariam-Portfolio`  
+**Stack:** Next.js 15 (App Router), React 19, TypeScript (Strict), Custom CSS Design Tokens, Supabase (PostgreSQL, Auth, Storage, RLS), Zod, Recharts, Lucide React, Vercel  
 **Delivery Date:** December 31, 2026
 
 ---
 
 ## 1. Executive Summary
 
-The **Mariam Sayed Portfolio** is a full-stack, editorial-grade personal portfolio and content management system built with Next.js App Router, TypeScript, and Supabase. It pairs a distinctive purple-accented visual identity (`#4922AE`, `#7044CB`, `#7444E3`, `#AC75FF`, `#D9BFFF`) and interactive frontend (binary Matrix intro, constellation canvas background, custom cursor, real mouse-tracking 3D tilt, and continuous skill carousels) with a protected administrative CMS supporting live editing of projects, certificates, hero/about/skills/timeline content, branding, intro settings, navigation, image framing, media storage, and first-party privacy-conscious analytics.
+The **Mariam Sayed Portfolio** is a full-stack, editorial-grade personal portfolio and content management system built for **Mariam Sayed**, a Computer Science student at the Faculty of Computers and Artificial Intelligence, Cairo University, focused on backend development, AI integration, and software testing.
 
-All TypeScript, ESLint, production Next.js build checks, responsive layout checks (`320px` to `1920px`), and live Supabase Auth + CMS E2E verification passed with zero console errors, zero page errors, and zero broken assets.
+Initially planned in `Day-06` as a dependency-free static HTML/CSS/JS site, the project evolved through structured iterative reviews into a production **Next.js 15 App Router + TypeScript + Supabase** application. It pairs a distinctive MSR purple visual identity (`#4922AE`, `#7044CB`, `#7444E3`, `#AC75FF`, `#D9BFFF`) and interactive frontend (binary Matrix intro, constellation canvas background, fine-pointer custom cursor, real mouse-tracking 3D tilt, and continuous skill carousels) with a protected administrative CMS supporting live editing of projects, 24 certificates, hero/about/skills/timeline content, branding, intro settings, navigation, desktop/mobile image framing, media storage, and privacy-conscious Recharts analytics.
 
----
-
-## 2. Project Overview and Objectives
-
-### Objectives
-- Present Mariam Sayed's academic background (Computer Science student at Cairo University), technical skills, software engineering / QA / AI / data projects, timeline, and 24 verified certificates in an authentic, accessible web experience.
-- Provide a full-featured, database-backed CMS so every public section, project, certificate, and brand appearance setting can be managed without modifying source code.
-- Enforce strict security: Supabase Auth + `public.admin_users` authorization, Row Level Security (RLS), Zod schema validation, and zero exposure of service-role keys or secrets.
-- Support resilient local fallback (`lib/data/defaults.ts` and `lib/data/certificates.ts`) if Supabase environment variables are absent.
+All static checks (`typecheck`, `lint`, `build`), responsive layout checks (`320px` to `1920px`), and live Supabase Auth + CMS E2E verification passed with zero console errors, zero page errors, and zero broken assets.
 
 ---
 
-## 3. Technology Stack and Architecture
+## 2. Project Overview
 
-| Layer | Technology | Version / Notes |
+The application serves two audiences:
+- **Public Visitors (Recruiters, Engineers, Faculty):** Presents Mariam's confirmed academic profile, 4 grouped skill carousels, 6 verified software/AI/data projects with real action links, 4 featured certificates on the homepage plus a dedicated 24-certificate `/certificates` gallery, timeline, downloadable CV (`Mariam-Sayed-Ramadan-CV.pdf`), and 2 vertical contact cards (`Email` and `LinkedIn`).
+- **Portfolio Owner / Administrator:** Provides a desktop-accessible CMS under `/admin/*` (accessible via `/admin/login` or double-clicking `MSR` in the navbar) backed by Supabase Auth, `public.admin_users`, and Row Level Security (RLS).
+
+---
+
+## 3. Problem Statement
+
+Static personal portfolios suffer from four practical limitations:
+1. **High Maintenance Friction:** Adding a project, updating skills, or uploading a new certificate requires editing source files and redeploying.
+2. **Template Uniformity & Content Fabrication Risk:** Generic templates often rely on placeholder copy or stock metrics that misrepresent student work.
+3. **Cross-Viewport Image Cropping Drift:** Portraits and project thumbnails framed for desktop (`320x400`) frequently crop poorly on mobile (`260x325`) without dedicated per-viewport framing controls.
+4. **Lack of Asset & Engagement Visibility:** Without centralized storage and privacy-conscious analytics, tracking portfolio updates and visitor engagement requires manual tooling.
+
+---
+
+## 4. Objectives
+
+1. Present only verified, owner-supplied personal information, projects, skills, CV, and 24 certificates—with zero fabricated claims or fake historical analytics.
+2. Migrate the approved interactive design preview into a strict TypeScript **Next.js 15 App Router** architecture.
+3. Implement a unified **MSR purple design token system** supporting synchronized Light and Dark themes across the intro, main portfolio, `/certificates`, and `/admin/*`.
+4. Provision **Supabase** (PostgreSQL, Auth, Storage, RLS) to power a live 14-module Admin CMS with automatic local fallback (`lib/data/defaults.ts`) when offline.
+5. Verify accessibility (WCAG 2.2 AA contrast, keyboard navigation, `prefers-reduced-motion`), responsiveness (`320px`–`1920px`), and production deployment.
+
+---
+
+## 5. Scope and Requirements
+
+### Functional Scope
+- **Public Routes:** `/` (main portfolio) and `/certificates` (category-filtered gallery of 24 certificates without cluttering search inputs).
+- **Admin Routes:** `/admin/login` (with mobile guard) and protected `/admin/dashboard`, `/admin/projects`, `/admin/certificates`, `/admin/content`, `/admin/appearance`, `/admin/media`, `/admin/analytics`, `/admin/settings`.
+- **Interactive Features:** Fresh-load `BinaryIntro` (no Skip/Replay/Escape bypass), shrinkable `MSR` pill `Navbar` with Crown/Logout admin icons, `AmbientBackground`, `CustomCursor`, `TiltCard`, `SkillsSection` carousels, and Pointer-Events `FrameEditor`.
+
+### Non-Functional Requirements
+- Strict TypeScript (`tsc --noEmit`), zero ESLint errors, and clean Next.js production build.
+- Zero horizontal overflow across `320px`, `375px`, `768px`, `1024px`, `1440px`, and `1920px`.
+- Least-privilege RLS (`public.is_admin()`), Zod input validation, and zero exposure of secrets or service-role keys.
+
+---
+
+## 6. Technology Stack and Justification
+
+Every technology in the final application was selected based on concrete architectural needs rather than default boilerplate conventions:
+
+| Layer | Selected Technology | Justification & Alternatives Considered |
 | --- | --- | --- |
-| Framework | Next.js (App Router) | `15.5.31` |
-| UI Library | React & React DOM | `19.3.1` |
-| Language | TypeScript (strict mode) | `^6.0.3` |
-| Styling | Custom CSS + CSS Custom Properties | `app/portfolio.css`, `app/admin.css` (no Tailwind) |
-| Database & Auth | Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | `^2.49.1`, `^0.6.1` |
-| Validation | Zod | `^3.24.2` |
-| Charts | Recharts | `^2.15.1` |
-| Icons | Lucide React | `^0.475.0` |
-| Linting | ESLint (`eslint-config-next`) | `^9.39.5` |
+| **Framework** | **Next.js 15.5.31 (App Router)** + **React 19.3.1** | Chosen over a plain static HTML/JS site (the initial `Day-06` plan) and over client-only SPAs because App Router cleanly separates `(public)` Server Components from `(admin)` protected routes, provides built-in `/api/*` route handlers for auth/uploads/analytics, and supports `revalidatePath()` so CMS edits appear immediately without rebuilding code. |
+| **Language** | **TypeScript 6 (strict mode)** | Chosen over plain JavaScript to enforce end-to-end type safety across Supabase database rows (`types/database.ts`), Zod schemas (`lib/validation/schemas.ts`), and React props, catching contract mismatches at build time. |
+| **Styling** | **Custom CSS + CSS Custom Properties** (`app/portfolio.css`, `app/admin.css`, `css/tokens.css`) | **Tailwind CSS is intentionally NOT used.** Instead of introducing Tailwind utility classes, the project preserves the custom CSS architecture and MSR purple token system (`#4922AE`, `#7044CB`, `#7444E3`, `#AC75FF`, `#D9BFFF`), enabling fluid `clamp()` typography, synchronized Light/Dark theme variables, and fine-grained control over 3D tilt, carousels, and print/responsive rules with zero utility framework overhead. |
+| **Database, Auth & Storage** | **Supabase** (PostgreSQL + Auth + Storage + `@supabase/ssr`) | Chosen over custom Express/MongoDB or Firebase because PostgreSQL provides relational integrity (`admin_users`, `projects`, `certificates`, `portfolio_content`, `image_framing_configs`, `analytics_events`), `@supabase/ssr` handles HTTP-only cookie sessions seamlessly in Next.js Server Components, Storage (`portfolio-assets`) hosts uploaded media, and Row Level Security enforces authorization at the database layer. |
+| **Validation** | **Zod (`^3.24.2`)** | Chosen over ad-hoc manual `if` checks to validate all admin API payloads and enforce safe URL schemes (`https:`, `mailto:`, relative paths) consistently. |
+| **Charts** | **Recharts (`^2.15.1`)** | Chosen over heavy Canvas/D3 chart suites for composable, responsive React charts (`LineChart`, `BarChart`) in `/admin/analytics`. |
+| **Icons** | **Lucide React (`^0.475.0`)** | Chosen over external icon font CDNs for tree-shakeable, accessible inline SVG icons with consistent stroke weight across navbar, cards, and admin views. |
+| **Deployment** | **Vercel** | Chosen over static-only hosts (such as GitHub Pages) and over initial Netlify scaffolding because Vercel provides first-class Next.js 15 App Router SSR, middleware, and API route execution. |
 
 ---
 
-## 4. Complete Application Structure
+## 7. System Architecture
 
-```text
-app/
-  layout.tsx                          # Root layout, theme bootstrap, metadata
-  portfolio.css                       # Public site styles & MSR purple design tokens
-  admin.css                           # Admin dashboard styles
-  (public)/
-    page.tsx                          # Main portfolio page (SSR/dynamic CMS fetch)
-    certificates/page.tsx             # Dedicated /certificates gallery route
-  (admin)/admin/
-    page.tsx                          # Redirects to /admin/dashboard
-    login/page.tsx                    # Standalone admin login + mobile guard
-    (protected)/
-      layout.tsx                      # Server-side auth + admin_users guard + sidebar
-      dashboard/page.tsx              # CMS overview metrics & module links
-      projects/page.tsx               # Projects CRUD & desktop/mobile frame editor
-      certificates/page.tsx           # Certificates CRUD & file upload
-      content/page.tsx                # General, Hero, About, Skills, Timeline, Framing
-      appearance/page.tsx             # Branding colors, Intro, Navigation, SEO
-      media/page.tsx                  # Supabase Storage Media Library
-      analytics/page.tsx              # Recharts analytics dashboard
-      settings/page.tsx               # Account & environment status
-  api/
-    auth/session/route.ts             # GET session status, POST sign-in, DELETE sign-out
-    analytics/route.ts                # Public event ingestion + admin query
-    admin/
-      projects/route.ts               # GET/POST projects
-      projects/[id]/route.ts          # PATCH/DELETE project
-      certificates/route.ts           # GET/POST certificates
-      certificates/[id]/route.ts      # PATCH/DELETE certificate
-      content/route.ts                # GET/PUT portfolio_content keys
-      framing/route.ts                # GET/PUT image_framing configs
-      media/route.ts                  # GET/DELETE storage objects
-      upload/route.ts                 # POST multipart file upload to portfolio-assets
-components/
-  portfolio/                          # 18 public UI components
-  admin/                              # 7 admin dashboard managers & sidebar
-  analytics/                          # Recharts visualizations
-  framing/                            # Interactive FrameEditor component
-lib/
-  data/                               # defaults.ts, certificates.ts, portfolio.ts
-  supabase/                           # client.ts, server.ts, auth.ts, env.ts, storage.ts
-  analytics/                          # queries.ts
-  validation/                         # schemas.ts (Zod)
-  utils/                              # framing.ts
-types/
-  database.ts                         # Typed Supabase schema definitions
-  css.d.ts
-supabase/
-  migrations/
-    001_initial_schema.sql
-    002_cms_and_certificates.sql
-  seed.sql                            # Idempotent seed script
-```
+The application follows a clean three-tier architecture:
+1. **Presentation Layer (`app/(public)/`, `components/portfolio/`):** Server Components (`app/(public)/page.tsx`, `app/(public)/certificates/page.tsx`) fetch published CMS data via `lib/data/portfolio.ts` and hydrate interactive client islands (`PortfolioShell`, `BinaryIntro`, `AmbientBackground`, `CustomCursor`, `Navbar`, `TiltCard`, `FramedImage`, `CertificatesGallery`).
+2. **Application & API Layer (`app/api/`, `app/(admin)/`, `lib/`):**
+   - `middleware.ts` refreshes Supabase SSR cookies.
+   - `lib/supabase/auth.ts` (`requireAdmin()`) verifies both `supabase.auth.getUser()` and `public.admin_users.is_active = true`.
+   - Admin API routes (`/api/admin/projects`, `/api/admin/certificates`, `/api/admin/content`, `/api/admin/framing`, `/api/admin/media`, `/api/admin/upload`) validate payloads with Zod and trigger `revalidatePath('/')` / `revalidatePath('/certificates')`.
+3. **Persistence Layer (`supabase/`):** Managed PostgreSQL + Storage (`portfolio-assets`), with automatic fallback to `lib/data/defaults.ts` and `lib/data/certificates.ts` when environment variables are absent.
 
 ---
 
-## 5. Frontend Implementation
+## 8. Database Design
 
-The public application renders cleanly from server-fetched CMS data (`lib/data/portfolio.ts`) with automatic fallback to confirmed defaults (`lib/data/defaults.ts` and `lib/data/certificates.ts`):
-- **Intro (`BinaryIntro.tsx`):** Matrix-inspired binary canvas rain in the MSR purple palette displaying `"WELCOME TO"`, `"Mariam Sayed"`, `"Digital Portfolio — crafted with clarity."`, and `"ENTER PORTFOLIO →"`. Appears on every fresh page load without Skip, Replay, or Escape bypass.
-- **Navbar (`Navbar.tsx`):** Shrinkable/stretchable pill navbar displaying the `MSR` brand mark, section links (`ABOUT`, `SKILLS`, `PROJECTS`, `CERTIFICATES`, `TIMELINE`, `CONTACT`), light/dark theme toggle, and—when authenticated as admin—icon-only Crown (`/admin/dashboard`) and Logout controls. On `/certificates`, it streamlines to `MSR` + `BACK TO PORTFOLIO` + theme toggle + admin controls. Double-clicking `MSR` (or using the keyboard shortcut / accessible trigger) opens `AdminLoginModal.tsx`.
-- **Hero (`HeroSection.tsx`):** Displays `"OPEN TO INTERNSHIPS"`, `"Mariam Sayed."`, rotating focus line, summary, `LINKEDIN` and `GITHUB` links, `EXPLORE PROJECTS` primary gradient CTA, `DOWNLOAD CV` (`/assets/portfolio-content/documents/Mariam-Sayed-Ramadan-CV.pdf`), and Mariam's portrait inside `FramedImage` + `TiltCard`.
-- **About (`AboutSection.tsx`), Skills (`SkillsSection.tsx`), Projects (`ProjectsSection.tsx`), Certificates (`CertificatesSection.tsx` & `CertificatesGallery.tsx`), Timeline (`TimelineSection.tsx`), Contact (`ContactSection.tsx`), Footer (`FooterSection.tsx`).**
+Defined in `supabase/migrations/001_initial_schema.sql` and `002_cms_and_certificates.sql`, and seeded idempotently via `supabase/seed.sql`:
 
----
-
-## 6. UI/UX and Design System
-
-- **Palette:** Built around the MSR purple brand tokens (`#4922AE`, `#7044CB`, `#7444E3`, `#AC75FF`, `#D9BFFF`) with light-theme paper/ink surfaces and dark-theme obsidian/lavender surfaces in `app/portfolio.css`.
-- **Typography:** Pairs editorial serif display headings (`Instrument Serif` / system serif fallback), clean sans-serif body copy (`Plus Jakarta Sans` / system sans), and monospace metadata labels (`JetBrains Mono` / monospace).
-- **Button Contrast:** Primary purple gradient buttons (`Explore Projects`, `Manage Projects`, `Sign Out`, etc.) use high-contrast light text (`#FFFFFF`) across default, hover, focus-visible, active, and disabled states in both Light and Dark themes.
-- **Theme Switching:** Persistent light/dark toggle synchronized across the intro screen, public portfolio, and certificates gallery.
+1. **`admin_users`**: `id`, `user_id` (UUID FK to `auth.users`), `email`, `role`, `is_active`, `created_at`.
+2. **`projects`**: `id`, `slug` (unique), `title`, `description`, `category`, `technologies` (`text[]`), `image_url`, `image_alt`, `repo_url`, `demo_url`, `download_url`, `external_url`, `is_featured`, `is_published`, `display_order`, timestamps.
+3. **`certificates`**: `id`, `slug` (unique), `title`, `issuer`, `category`, `issue_date` (nullable), `description` (nullable), `file_url`, `preview_url`, `verification_url` (nullable), `is_featured`, `is_published`, `display_order`, timestamps.
+4. **`portfolio_content`**: `section_key` (PK), `content` (JSONB), `updated_at`, `updated_by`. Stores 12 CMS sections (`general`, `hero`, `about`, `skills`, `timeline`, `contact`, `footer`, `branding`, `intro`, `navigation`, `seo`, `appearance`).
+5. **`image_framing_configs`**: `id`, `target_type`, `target_key`, `desktop_zoom`, `desktop_offset_x`, `desktop_offset_y`, `mobile_zoom`, `mobile_offset_x`, `mobile_offset_y`, `updated_at`.
+6. **`analytics_events`** & **`analytics_daily_summary` view**: `event_type`, `path`, `target_slug`, `referrer`, `viewport_width`, `created_at` (no PII stored).
 
 ---
 
-## 7. Interactive Components and Animations
+## 9. Authentication and Security
 
-- **Interactive Background (`AmbientBackground.tsx`):** Canvas-based constellation grid and node network with subtle mouse attraction/parallax, paused when hidden or when `prefers-reduced-motion: reduce` is active.
-- **Custom Cursor (`CustomCursor.tsx`):** Smooth pointer-tracking ring and dot rendered above the intro and main site on fine-pointer devices, automatically disabled on coarse/touch devices.
-- **3D Tilt (`TiltCard.tsx`):** Real pointer-tracking 3D perspective tilt via `requestAnimationFrame` applied to the Hero portrait, Certificate cards, and both Contact cards (`Email` and `LinkedIn`), with smooth reset on pointer leave and reduced-motion/touch fallbacks.
-- **Skill Carousels (`SkillsSection.tsx`):** 4 grouped skill categories rendered as continuous horizontal animated carousels, pausing/adapting cleanly under `prefers-reduced-motion`.
-- **Frame Editor (`FrameEditor.tsx` & `FramedImage.tsx`):** Pointer-Events drag-and-zoom framing editor with exact target frame dimensions (`320x400` desktop / `260x325` mobile for 4:5 portrait, plus project frames), minimum zoom clamping so no empty frame area appears, and persisted coordinates in `image_framing`.
-
----
-
-## 8. Responsive Design
-
-Tested across `320px`, `375px`, `768px`, `1024px`, `1440px`, and `1920px` viewports:
-- Mobile navigation switches cleanly to a compact toggle menu.
-- `/certificates` converts its desktop category sidebar into a responsive category selector on narrow viewports.
-- Contact section renders two vertical cards (`Email` and `LinkedIn`) side-by-side on desktop and stacked cleanly on mobile.
-- Admin login modal displays a clear desktop-only notice on mobile viewports without exposing an unusable dashboard UI.
-- Verified `0` horizontal overflow (`scrollWidth <= clientWidth`) at all 6 tested widths.
+- **Password Auth + Role Table:** Public registration is disabled. Sign-in (`POST /api/auth/session`) authenticates against Supabase Auth and checks `public.admin_users` (`is_active = true`). Sign-out (`DELETE /api/auth/session`) clears session cookies immediately.
+- **Row Level Security (RLS):** `public.is_active_admin()` / `public.is_admin()` gates all `INSERT`, `UPDATE`, and `DELETE` operations. Public (`anon`) callers can only `SELECT` published projects/certificates, `portfolio_content`, and `image_framing_configs`, and `INSERT` into `analytics_events`.
+- **Storage Security:** `portfolio-assets` allows public reads for published media while restricting uploads, replacements, and deletions to verified active admins after MIME-type and size validation.
+- **Secret Hygiene:** Service-role keys are never imported in client bundles; `.env.local` is gitignored and excluded from source control.
 
 ---
 
-## 9. Supabase Architecture
+## 10. Development Planning Methodology
 
-- **Project Reference:** `byhhkqiblbtzqbwapxdh` (`eu-central-1`, `https://byhhkqiblbtzqbwapxdh.supabase.co`).
-- **SSR & Browser Clients:** `lib/supabase/server.ts` uses `@supabase/ssr` with Next.js `cookies()` for authenticated server components and API routes; `lib/supabase/client.ts` provides the browser client using only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-- **Graceful Fallback:** `lib/supabase/env.ts` checks configuration so local/offline environments without credentials fall back cleanly to `lib/data/defaults.ts`.
-
----
-
-## 10. Database Schema and Relationships
-
-Defined across `supabase/migrations/001_initial_schema.sql` and `supabase/migrations/002_cms_and_certificates.sql`:
-1. **`admin_users`**: `id` (UUID FK to `auth.users`), `email`, `role`, `is_active`, `created_at`.
-2. **`projects`**: `id`, `slug` (unique), `title`, `description`, `category`, `technologies` (`text[]`), `image_url`, `image_alt`, `repo_url`, `demo_url`, `download_url`, `external_url`, `featured`, `published`, `display_order`, `created_at`, `updated_at`.
-3. **`certificates`**: `id`, `slug` (unique), `title`, `issuer`, `category`, `issue_date` (nullable), `description` (nullable), `file_url`, `preview_url`, `verification_url` (nullable), `featured`, `published`, `display_order`, `created_at`, `updated_at`.
-4. **`portfolio_content`**: `key` (PK), `value` (JSONB), `updated_at`, `updated_by` (FK to `admin_users`). Stores `general`, `hero`, `about`, `skills`, `timeline`, `contact`, `footer`, `branding`, `intro`, `navigation`, `seo`, and `appearance`.
-5. **`image_framing`**: `id`, `target_type` (`hero` | `project` | `about`), `target_id`, `viewport` (`desktop` | `mobile`), `zoom`, `offset_x`, `offset_y`, `updated_at`. Unique constraint on `(target_type, target_id, viewport)`.
-6. **`analytics_events`**: `id`, `event_type`, `path`, `target_slug`, `referrer`, `viewport_width`, `created_at`.
+The project followed a **docs-first, gated, iterative planning methodology** anchored in `AGENTS.md` and `Day-06/`:
+1. **Constraint-Driven Scoping:** Established explicit non-goals (no fabricated data, no fake metrics, WCAG 2.2 AA accessibility) before writing UI code.
+2. **Design-Before-Production Validation:** Validated visual direction and interactions in an isolated preview (`design-preview.html`) before migrating to Next.js.
+3. **Asset & Content Verification Gate:** Audited the owner's handoff (`D:\Mariam-Portfolio-Handoff`) in `Day-07/phase-00-workspace-audit.md` prior to integrating real content and certificates.
+4. **Incremental Build & Verification Gates:** Every implementation phase ended with `typecheck`, `lint`, `build`, and headless browser verification logged in `docs/final-project/implementation-log.md`.
 
 ---
 
-## 11. Authentication and Authorization
+## 11. Project Plan Creation
 
-- Real **Supabase Auth** password sign-in (`POST /api/auth/session`) and sign-out (`DELETE /api/auth/session`) backed by HTTP-only SSR session cookies.
-- Server-side helper `requireAdmin()` in `lib/supabase/auth.ts` verifies both a valid Supabase Auth user (`supabase.auth.getUser()`) and an active row in `public.admin_users` (`is_active = true`).
-- Protected layout `app/(admin)/admin/(protected)/layout.tsx` redirects unauthenticated or non-admin requests to `/admin/login`.
-- Public registration is disabled; no credentials are hardcoded in source code.
+The original plan was authored in `Day-06/project-brief.md`, `Day-06/architecture-plan.md`, and `Day-06/plan-amendments.md` (consolidated and updated in [`docs/project-plan.md`](../project-plan.md)). It defined objectives, confirmed facts, section contracts, responsive breakpoints (`320px`–`1440px`), WCAG 2.2 AA targets, performance budgets, and pre-deploy verification gates.
 
 ---
 
-## 12. RLS and Security
+## 12. Iterative Planning and Review
 
-- **Public Read, Admin Write:** RLS is enabled on all tables. Public (`anon`) callers can only `SELECT` published `projects` (`published = true`), published `certificates` (`published = true`), `portfolio_content`, and `image_framing`, and can `INSERT` into `analytics_events`.
-- **Admin Enforcement:** `is_active_admin()` SQL helper checks `auth.uid()` against `public.admin_users` with `is_active = true` for all `INSERT`, `UPDATE`, and `DELETE` policies.
-- **Input Validation:** All API routes validate payloads with Zod (`lib/validation/schemas.ts`) and restrict URLs to `https:`, `mailto:`, or safe relative paths.
-- **No Secret Leakage:** Service-role keys are not required or exposed to client bundles; `.env.local` is gitignored.
-
----
-
-## 13. Storage Architecture
-
-- **Bucket:** `portfolio-assets` (public read for published portfolio media, authenticated active-admin write/delete via Storage RLS policies).
-- **Upload Validation:** `POST /api/admin/upload` validates file MIME types (PNG, JPEG, WebP, SVG, PDF) and file size limits before uploading to `portfolio-assets` and returning the public URL.
-- **Media Library (`MediaManager.tsx`):** Lists stored assets, previews images, and allows safe deletion by active admins.
+The plan underwent **four documented review cycles** recorded in `Day-06/plan-amendments.md` and `Day-07/` reports:
+1. **Amendment 1–5 (`Day-06`):** Replaced a generic dark-hero/fake-projects draft with an identity-safe, mobile-first architecture, honest contact links, and progressive enhancement.
+2. **Design Revision (`Day-06`):** Incorporated the Matrix/binary intro, reference-inspired navbar, interactive background, custom cursor, and animated skill carousels after inspecting the reference portfolio.
+3. **Full-Stack Migration (`Phase 1`):** Expanded scope from static HTML/CSS/JS to Next.js 15 + Supabase + Admin CMS + Frame Editor + Analytics to make the portfolio sustainably manageable by Mariam without code edits.
+4. **Brand & UI Refinement (`Phase 1`–`2`):** Transformed colors to Mariam's MSR purple identity, added `/certificates` for 24 real certificates, refined the `MSR` navbar to fit admin Crown/Logout icons, unified `FrameEditor` dimensions with live cards, and connected live Supabase Auth/Storage.
 
 ---
 
-## 14. CMS and Admin Dashboard
+## 13. AI-Assisted Development Workflow
 
-All CMS modules are accessible under `/admin/*`:
-- **Overview (`/admin/dashboard`):** Live counts of published projects, certificates, 30-day page views, Supabase connection status, and quick module navigation.
-- **Projects (`/admin/projects`):** Full CRUD, ordering, featured/published toggles, technology tags, links, image upload, and desktop/mobile `FrameEditor`.
-- **Certificates (`/admin/certificates`):** Full CRUD, category assignment, featured/published toggles, file/preview upload, and ordering.
-- **Content & Skills (`/admin/content`):** Manage General Settings, Hero, About, 4 Skill Groups & Skills, Timeline entries, Contact & Social links, Footer, and Hero Portrait Framing (`4:5` desktop/mobile).
-- **Branding & SEO (`/admin/appearance`):** Configure brand colors, theme defaults, Intro copy/settings, Navigation visibility/labels, and SEO metadata.
-- **Media Library (`/admin/media`):** Upload, inspect, copy URLs, and delete files in `portfolio-assets`.
-- **Analytics (`/admin/analytics`):** Separate analytics dashboard powered by Recharts (`AnalyticsCharts.tsx`) showing real `analytics_events` trends without fabricated historical metrics.
-- **Settings (`/admin/settings`):** Session and platform status overview.
+Development combined human architectural oversight with specialized AI workflows:
+- **Antigravity (Primary Implementation Agent):** Executed workspace audits, Next.js migration, MSR brand transformation, Supabase SQL migrations & seeding, CMS managers, Frame Editor, Recharts analytics, headless Chrome E2E testing, documentation, and presentation generation.
+- **ChatGPT / OpenAI Codex (External Planning & Review):** Used by the owner outside the IDE for roadmap alignment, prompt structuring, and milestone reviews.
+- **Human Owner Decisions:** Supplied confirmed content/assets (`D:\Mariam-Portfolio-Handoff`), approved design previews, and controlled Git/deployment authorization.
 
 ---
 
-## 15. API Routes and Server-Side Logic
+## 14. Prompt Engineering and Agent Usage
 
-- `GET/POST/DELETE /api/auth/session`: Session inspection, Supabase Auth login, and cookie-clearing logout.
-- `POST/GET /api/analytics`: Privacy-conscious event ingestion (`page_view`, `project_click`, `certificate_view`, `social_click`, `cv_download`) and admin-only aggregated queries (`lib/analytics/queries.ts`).
-- `GET/POST /api/admin/projects` & `PATCH/DELETE /api/admin/projects/[id]`: Admin-guarded project CRUD with `revalidatePath('/')`.
-- `GET/POST /api/admin/certificates` & `PATCH/DELETE /api/admin/certificates/[id]`: Admin-guarded certificate CRUD with `revalidatePath('/')` and `revalidatePath('/certificates')`.
-- `GET/PUT /api/admin/content`: Admin-guarded `portfolio_content` updates with cache revalidation.
-- `GET/PUT /api/admin/framing`: Admin-guarded `image_framing` persistence.
-- `POST /api/admin/upload` & `GET/DELETE /api/admin/media`: Admin-guarded Supabase Storage operations.
+Detailed in [`docs/prompt-log.md`](../prompt-log.md), prompts evolved from **structured Planning Mode specifications** (`Day-06` brief & amendments) to **phased execution prompts** (`Phase 0` read-only audit → `Phase 1` brand/CMS → `Phase 1.5` Supabase audit → `Phase 2` UI/Auth refinement → `Final Delivery` cleanup/QA/docs/release) and **targeted surgical follow-ups** (e.g., cursor z-index over intro, reference-style background, exact `FrameEditor` dimensions, zoomed-image drag fix, and shrinkable `MSR` navbar).
 
 ---
 
-## 16. All Implemented Features
+## 15. Implementation Process
 
-1. Binary/Matrix purple-themed intro on every fresh page load (no Skip/Replay/Escape bypass).
-2. Shrinkable/stretchable `MSR` pill navbar with theme toggle, responsive mobile menu, double-click admin modal trigger, and authenticated Crown/Logout icons.
-3. Hero with `"OPEN TO INTERNSHIPS"`, LinkedIn/GitHub links, `EXPLORE PROJECTS` CTA, `DOWNLOAD CV` (`/assets/portfolio-content/documents/Mariam-Sayed-Ramadan-CV.pdf`), and 3D-tilted framed portrait.
-4. About & Timeline sections with interactive hover states.
-5. 4 continuous animated Skill Carousels with reduced-motion support.
-6. 6 real Projects with screenshots, stack badges, and verified action links (Repository / Demo / External).
-7. Featured Certificates homepage section + dedicated `/certificates` gallery with 24 certificates, category sidebar with counts, no search bar, and streamlined return navbar.
-8. Two vertical 3D-tilted Contact cards (`Email` and `LinkedIn`).
-9. Subtle footer attribution (`© 2026 Omar Abdelaziz`) with zero hover/focus decoration.
-10. Full-stack Supabase CMS, Media Library, Frame Editor, and Recharts Analytics.
+1. **Public Experience:** Built `BinaryIntro` (Matrix rain in MSR purple, fresh-load lifecycle), `Navbar` (`MSR` pill, Light/Dark toggle, mobile drawer, double-click admin modal, icon-only Crown/Logout), `HeroSection` (portrait + `FramedImage` + `TiltCard`, LinkedIn/GitHub, `Explore Projects`, `Download CV`), `AboutSection`, `SkillsSection` (4 continuous carousels), `ProjectsSection` (6 projects), `CertificatesSection` + `/certificates` (`CertificatesGallery` with 7-button category sidebar), `TimelineSection`, `ContactSection` (2 vertical `TiltCard`s), and `FooterSection` (`© 2026 Omar Abdelaziz`).
+2. **Admin CMS:** Built 7 protected pages under `/admin/(protected)/` with Zod-validated API routes and `revalidatePath` cache invalidation.
 
 ---
 
-## 17. Testing Strategy and Actual Results
+## 16. Testing and Quality Assurance
 
-| Check | Command / Scope | Result |
+| Check | Scope / Command | Verified Result |
 | --- | --- | --- |
-| TypeScript | `npm run typecheck` (`tsc --noEmit`) | **PASS** (exit code 0) |
-| ESLint | `npm run lint` (`next lint`) | **PASS** (exit code 0) |
-| Production Build | `npm run build` (`next build`) | **PASS** (`13/13` routes + middleware compiled) |
-| Headless Chrome E2E | Intro, Home, Theme Toggle, `/certificates` (24 cards, 7 categories, no search) | **PASS** (`0` console errors, `0` page errors, `0` failed requests, `0` broken images) |
-| Live Auth & CMS E2E | `POST /api/auth/session` -> Crown/Logout icons -> 7 `/admin/*` routes HTTP `200` -> `PUT /api/admin/content` HTTP `200` | **PASS** (`isAdmin: true`, `cmsWrite.ok: true`) |
-| Responsive Overflow | `320px`, `375px`, `768px`, `1024px`, `1440px`, `1920px` | **PASS** (`overflow: false` at all 6 widths) |
+| **TypeScript** | `npm run typecheck` (`tsc --noEmit`) | **PASS** (exit code `0`) |
+| **ESLint** | `npm run lint` (`eslint .`) | **PASS** (exit code `0`, `0` warnings) |
+| **Production Build** | `npm run build` (`next build`) | **PASS** (`13/13` routes + middleware) |
+| **Local Production E2E** (`next start` + headless Chrome) | Intro, Light/Dark themes, `/certificates` (`24` cards, `7` categories, no search), live Supabase Auth (`POST /api/auth/session` -> `200`, `isAdmin: true`), Crown/Logout icons, `7` `/admin/*` routes (`200`), live CMS write (`PUT /api/admin/content` -> `200`) | **PASS** (`0` console errors, `0` page errors, `0` failed requests, `0` broken images) |
+| **Responsive Overflow** | `320px`, `375px`, `768px`, `1024px`, `1440px`, `1920px` | **PASS** (`scrollWidth <= clientWidth` at all 6 widths) |
 
 ---
 
-## 18. Performance and Accessibility
+## 17. Deployment and Integration
 
-- **Accessibility:** Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, single `h1` per page, keyboard-accessible controls, visible `:focus-visible` rings, `prefers-reduced-motion: reduce` support across intro, background, cursor, tilt, and carousels, and WCAG AA contrast on purple brand buttons.
-- **Performance:** Canvas animations pause when tabs are hidden; touch devices bypass custom cursor and heavy tilt; Next.js App Router server-renders public pages with `revalidatePath` on CMS edits.
-
----
-
-## 19. Dependencies and Configuration
-
-- Runtime dependencies (`package.json`): `next`, `react`, `react-dom`, `@supabase/ssr`, `@supabase/supabase-js`, `lucide-react`, `recharts`, `zod`.
-- Dev dependencies: `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `eslint`, `eslint-config-next`.
-- Unused dependencies: None.
+- **Supabase (`byhhkqiblbtzqbwapxdh`, `eu-central-1`):** Migrations `001` and `002` applied; `seed.sql` populated `12` content keys, `6` projects, `24` certificates, `1` active `admin_users` record, and `portfolio-assets` bucket.
+- **GitHub:** Public repository `https://github.com/OMAS-org/Mariam-Portfolio` (`main` branch).
+- **Vercel (`https://mariam-sayed.vercel.app/`):** Live and publicly accessible. Verified HTTP `200` on `/`, `/certificates`, `/admin/login`, and `/api/auth/session` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL` configured.
 
 ---
 
-## 20. Cleanup Summary
+## 18. Challenges and Solutions
 
-During Phase 2 cleanup:
-- Removed temporary `scratch/` PNG artifacts and redundant `.gitkeep` files (`css/.gitkeep`, `data/.gitkeep`, `js/components/.gitkeep`).
-- Removed unused `.preview-banner*` CSS rules from `app/portfolio.css`.
-- Updated `.gitignore` to exclude `tsconfig.tsbuildinfo` and `scratch/`.
-- Preserved legacy reference files (`index.html`, `design-preview.html`, `Day-06/`, `Day-07/`, `supabase/migrations/`, and `D:\Mariam-Portfolio-Handoff`).
-
----
-
-## 21. Deployment Architecture
-
-- **Source Control:** GitHub repository `EngOmarAbd-Elaziz/Mariam-Portfolio` (`main` branch).
-- **Hosting:** Vercel Next.js Production deployment connected to the GitHub repository.
-- **Backend:** Managed Supabase project (`byhhkqiblbtzqbwapxdh`, `eu-central-1`) providing PostgreSQL, Auth, and `portfolio-assets` Storage.
+1. **Image Framing Proportions (`FrameEditor` vs. Live Site):** Initial editor preview did not match the live `4:5` Hero portrait or project card aspect ratio. Solved by aligning `FrameEditor` to exact target dimensions (`320x400` desktop, `260x325` mobile) with Pointer-Events drag and minimum-zoom clamping.
+2. **Zoomed Image Dragging:** Dragging was blocked when zoomed due to pointer capture/clamping bounds. Fixed in `FrameEditor.tsx` so zoomed images pan smoothly within clamped edges.
+3. **Navbar Width with Admin Icons:** Long brand text crowded the Crown and Logout icons. Shortened the navbar brand label to `MSR` with a shrinkable/stretchable pill container.
+4. **React 19 & ESLint 9 Migration Friction:** Resolved `TS2882` CSS import typing via `types/css.d.ts`, Zod v4 `z.record(z.string(), z.unknown())`, and React 19 `set-state-in-effect` lint rules via `useSyncExternalStore` and event-driven state updates.
 
 ---
 
-## 22. Environment Variables
+## 19. Deviations from the Original Plan
 
-Required environment variable names (values stored securely in `.env.local` and Vercel Project Environment Variables, **never committed**):
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_SITE_URL`
-
----
-
-## 23. Known Limitations
-
-- Initial admin user uses a temporary password configured in Supabase Auth; the owner should rotate the password after first production login.
-- Analytics charts begin empty/minimal until real production traffic accumulates in `analytics_events`.
+| Area | Original Plan (`Day-06`) | Final Implementation | Reason for Deviation |
+| --- | --- | --- | --- |
+| **Stack** | Static HTML/CSS/JS, no build step | Next.js 15 App Router + TypeScript + Supabase | Owner requested a live Admin CMS, Auth, Storage, Frame Editor, and Analytics. |
+| **Visual Palette** | Warm paper & terracotta editorial | MSR purple (`#4922AE`–`#D9BFFF`) + Light/Dark themes | Aligned with Mariam's supplied MSR branding assets and approved design revision. |
+| **Sections** | 4 sections (Hero, About, Projects, Contact) | Added Intro, Skills Carousels, Certificates (`/certificates`), Timeline | Required to showcase Mariam's 4 skill groups and 24 real certificates. |
+| **Hosting** | GitHub Pages / Netlify | Vercel + Supabase | Better native runtime for Next.js 15 App Router SSR and API routes. |
 
 ---
 
-## 24. Future Improvements
+## 20. Results and Achievements
 
-- Add multi-admin role management UI in `/admin/settings` if additional editors are ever needed.
-- Add automated scheduled Supabase database backups and Playwright CI workflow on pull requests.
+- Delivered a complete, accessible, responsive portfolio showcasing **6 projects**, **4 skill groups**, **24 certificates**, and **Mariam's verified CV** without a single fabricated claim.
+- Built a full **14-module Admin CMS** with Pointer-Events desktop/mobile framing, Storage uploads, and Recharts analytics.
+- Passed `typecheck`, `lint`, `build`, 6-viewport responsive checks, and live Supabase Auth/CMS E2E tests with zero errors.
 
 ---
 
-## 25. Final Project Status
+## 21. Limitations and Future Improvements
 
-The Mariam Sayed Portfolio is **feature-complete, QA-verified, documented, and ready for production delivery** across GitHub and Vercel.
+- **Initial Admin Password:** The temporary initial password in Supabase Auth should be rotated after first production login.
+- **Future Enhancements:** Add Playwright E2E checks to GitHub Actions CI and optional multi-editor role management in `/admin/settings`.
+
+---
+
+## 22. Lessons Learned
+
+1. **Docs-First & No-Fabrication Guardrails Work:** Defining strict content rules in `AGENTS.md` prevented placeholder data from leaking into production.
+2. **Design Tokens Pay Off:** Centralizing colors, spacing, and typography in CSS custom properties made the full MSR purple brand transformation clean and consistent without Tailwind.
+3. **Verify External Integrations Live:** Auditing live GitHub ownership (`OMAS-org/Mariam-Portfolio`) and live Vercel HTTP responses caught Deployment Protection (`ssoProtection`) and alias drift that static local builds alone cannot detect.
+
+---
+
+## 23. Conclusion
+
+The **Mariam Sayed Portfolio** successfully bridges thoughtful visual craft with production-grade full-stack engineering. By combining Next.js 15, strict TypeScript, custom CSS design tokens, and Supabase PostgreSQL/Auth/Storage/RLS, the project delivers an authentic public showcase and a sustainable self-service CMS ready for final academic presentation once Vercel Deployment Protection is toggled off.
+
+---
+
+## 24. Project Links
+
+- **GitHub Repository:** https://github.com/OMAS-org/Mariam-Portfolio
+- **Vercel Deployment URL:** https://mariam-sayed.vercel.app/ *(live and verified HTTP `200`)*
+- **Project Plan:** [`docs/project-plan.md`](../project-plan.md)
+- **Prompt Log:** [`docs/prompt-log.md`](../prompt-log.md)
+- **Deployment Guide:** [`docs/final-project/deployment.md`](./deployment.md)
+- **Implementation Log:** [`docs/final-project/implementation-log.md`](./implementation-log.md)
+- **Presentation:** [`docs/final-project/Mariam-Sayed-Portfolio-Presentation.pptx`](./Mariam-Sayed-Portfolio-Presentation.pptx)

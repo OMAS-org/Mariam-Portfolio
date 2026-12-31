@@ -1,53 +1,52 @@
-# Supabase & Netlify Deployment Guide
+# Supabase & Vercel Deployment Guide
 
-> **Status:** Migration files and Next.js build config are ready in the repository, but **no remote Supabase project or Netlify site has been configured yet**.
+> **Status:** Remote Supabase project (`byhhkqiblbtzqbwapxdh`, `eu-central-1`) is provisioned, migrated, and seeded. Vercel production deployment is live and publicly accessible at https://mariam-sayed.vercel.app/.
 
 ---
 
 ## 1. Environment Variables
 
-Copy `.env.example` to `.env.local` for local development (never commit `.env.local`):
+Copy `.env.example` to `.env.local` for local development (**never commit `.env.local`**):
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
----
-
-## 2. Database & Storage Setup (Supabase Dashboard)
-
-1. Create a new project in [Supabase](https://supabase.com).
-2. Open **SQL Editor** and execute the entire contents of `supabase/migrations/001_initial_schema.sql`.
-   - Creates tables: `admin_users`, `portfolio_content`, `projects`, `image_framing_configs`, `analytics_events`.
-   - Creates view: `analytics_daily_summary`.
-   - Enables RLS and creates least-privilege policies + `public.is_admin()`.
-   - Creates the `portfolio-assets` Storage bucket and admin-only write policies.
+Configure the same variable names in **Vercel → Project Settings → Environment Variables** (with `NEXT_PUBLIC_SITE_URL` set to the active production URL).
 
 ---
 
-## 3. Creating the First Authorized Admin
+## 2. Database & Storage Setup (Supabase)
 
-Public registration is intentionally disabled. To create Mariam's admin account:
+1. Provision a Supabase project (active project ref: `byhhkqiblbtzqbwapxdh`, region: `eu-central-1`).
+2. Apply migrations in order:
+   - `supabase/migrations/001_initial_schema.sql` — creates `admin_users`, `portfolio_content`, `projects`, `image_framing_configs`, `analytics_events`, `analytics_daily_summary`, `public.is_admin()`, RLS policies, and the `portfolio-assets` Storage bucket.
+   - `supabase/migrations/002_cms_and_certificates.sql` — adds `certificates` table, RLS policies, and certificate tracking support.
+3. Seed verified initial portfolio content using `supabase/seed.sql` (idempotent `ON CONFLICT` upserts for 12 `portfolio_content` keys, 6 `projects`, and 24 `certificates`).
 
-1. In Supabase Dashboard, go to **Authentication → Users → Add user → Create new user**.
-2. Enter Mariam's email and a strong password, and copy the generated **User UID**.
-3. Run the following in **SQL Editor** (substituting the real UID and email):
+---
+
+## 3. Creating / Managing Authorized Admins
+
+Public registration is intentionally disabled. To authorize an admin user:
+
+1. Create the user in **Supabase Dashboard → Authentication → Users → Add user**.
+2. Copy the generated **User UID** and insert an active row into `public.admin_users`:
 
 ```sql
 insert into public.admin_users (user_id, email, role, is_active)
-values ('PASTE-USER-UUID-HERE', 'mariam@example.com', 'owner', true);
+values ('PASTE-USER-UUID-HERE', 'admin@example.com', 'owner', true);
 ```
 
-4. Start the app (`npm run dev`) and sign in at `/admin/login`.
+3. Sign in at `/admin/login` or by double-clicking `MSR` in the desktop navbar. Rotate any temporary initial password after first login.
 
 ---
 
-## 4. Netlify Deployment (When Approved)
+## 4. Vercel Production Deployment
 
-1. Connect the GitHub repository to Netlify.
-2. Build command: `npm run build` | Publish directory: `.next` (configured in `netlify.toml`).
-3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_SITE_URL` in **Site configuration → Environment variables**.
-4. Verify `/`, `/admin/login`, and `/api/analytics` before sharing publicly.
+1. Connect the GitHub repository (`OMAS-org/Mariam-Portfolio`, `main` branch) to Vercel (`nextjs` framework preset).
+2. Build command: `npm run build` | Install command: `npm install`.
+3. Ensure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL` are set for `production` and `preview`.
+4. Verify `/`, `/certificates`, `/admin/login`, and `/api/auth/session` return HTTP `200` on https://mariam-sayed.vercel.app/.

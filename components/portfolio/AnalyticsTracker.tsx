@@ -11,7 +11,7 @@ function detectDeviceType(): 'desktop' | 'tablet' | 'mobile' {
 }
 
 export function trackPortfolioEvent(payload: {
-  event_type: 'page_view' | 'section_view' | 'project_click' | 'social_click';
+  event_type: 'page_view' | 'section_view' | 'project_click' | 'social_click' | 'certificate_click';
   path?: string;
   section_id?: string | null;
   target_label?: string | null;

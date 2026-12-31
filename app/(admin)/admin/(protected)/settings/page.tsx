@@ -44,7 +44,8 @@ export default function AdminSettingsPage() {
       <div className="admin-panel">
         <h2 className="admin-panel__title">First-Time Admin Setup</h2>
         <p className="admin-subtitle">
-          1. Run <code>supabase/migrations/001_initial_schema.sql</code> in your Supabase SQL Editor.
+          1. Run <code>supabase/migrations/001_initial_schema.sql</code> and{' '}
+          <code>supabase/migrations/002_cms_and_certificates.sql</code> in your Supabase SQL Editor.
           <br />
           2. Create Mariam&apos;s user in Supabase Authentication &rarr; Users (no public signup is enabled).
           <br />

@@ -11,7 +11,10 @@ interface AdminSidebarProps {
 const NAV_ITEMS = [
   { href: '/admin/dashboard', label: 'Overview' },
   { href: '/admin/projects', label: 'Projects' },
-  { href: '/admin/content', label: 'Content' },
+  { href: '/admin/certificates', label: 'Certificates' },
+  { href: '/admin/content', label: 'Content & Skills' },
+  { href: '/admin/appearance', label: 'Branding & SEO' },
+  { href: '/admin/media', label: 'Media Library' },
   { href: '/admin/analytics', label: 'Analytics' },
   { href: '/admin/settings', label: 'Settings' },
 ];
@@ -21,6 +24,7 @@ export function AdminSidebar({ email }: AdminSidebarProps) {
   const router = useRouter();
 
   async function handleLogout() {
+    await fetch('/api/auth/session', { method: 'DELETE' });
     const supabase = createSupabaseBrowserClient();
     if (supabase) {
       await supabase.auth.signOut();
@@ -54,7 +58,7 @@ export function AdminSidebar({ email }: AdminSidebarProps) {
 
       <div className="admin-sidebar__foot">
         <span className="admin-user-email">{email}</span>
-        <Link href="/" className="btn btn--ghost">
+        <Link href="/" className="btn btn--ghost" target="_blank">
           View Public Site
         </Link>
         <button type="button" className="btn btn--primary" onClick={handleLogout}>

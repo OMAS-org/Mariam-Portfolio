@@ -7,6 +7,9 @@ interface SkillsSectionProps {
 const ICONS = ['#icon-code', '#icon-terminal', '#icon-chip', '#icon-layers', '#icon-folder'];
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
+  const visibleGroups = skills.groups.filter((g) => g.visible !== false && g.items.length > 0);
+  if (!skills.visible || visibleGroups.length === 0) return null;
+
   return (
     <section className="section section--sunk" id="skills" aria-labelledby="skills-title">
       <div className="container">
@@ -15,13 +18,10 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
           <h2 className="section-title" id="skills-title">
             Skills &amp; tools
           </h2>
-          <p className="section-aside">
-            Grouped continuous horizontal carousels. Hover or focus pauses motion; reduced-motion settings display static rows.
-          </p>
         </header>
 
         <div className="skills-groups">
-          {skills.groups.map((group, groupIndex) => {
+          {visibleGroups.map((group, groupIndex) => {
             const trackClass = `skills-carousel-track ${
               group.direction === 'right' ? 'scroll-right' : 'scroll-left'
             }${group.slow ? ' scroll-slow' : ''}`;

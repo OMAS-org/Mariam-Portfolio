@@ -36,7 +36,7 @@ export const projectInputSchema = z.object({
   category: z.string().trim().max(60).nullable().optional(),
   role: z.string().trim().max(80).nullable().optional(),
   year: z.string().trim().max(24).nullable().optional(),
-  stack: z.array(z.string().trim().min(1).max(40)).max(12).default([]),
+  stack: z.array(z.string().trim().min(1).max(40)).max(16).default([]),
   image_url: optionalSafeUrl,
   image_alt: z.string().trim().max(200).nullable().optional(),
   repository_url: optionalSafeUrl,
@@ -46,6 +46,20 @@ export const projectInputSchema = z.object({
   download_label: z.string().trim().max(40).nullable().optional(),
   is_featured: z.boolean().default(false),
   is_published: z.boolean().default(false),
+  sort_order: z.number().int().min(0).max(9999).default(0),
+});
+
+export const certificateInputSchema = z.object({
+  title: z.string().trim().min(1, 'Certificate title is required').max(160),
+  issuer: z.string().trim().min(1, 'Issuer is required').max(120),
+  category: z.string().trim().min(1).max(80).default('General'),
+  issue_date: z.string().trim().max(40).nullable().optional(),
+  description: z.string().trim().max(400).nullable().optional(),
+  file_url: z.string().trim().min(1, 'File URL is required').refine((v) => isSafeUrl(v), 'Invalid file URL'),
+  preview_url: optionalSafeUrl,
+  verification_url: optionalSafeUrl,
+  is_featured: z.boolean().default(false),
+  is_published: z.boolean().default(true),
   sort_order: z.number().int().min(0).max(9999).default(0),
 });
 
@@ -67,15 +81,34 @@ export const imageFramingSchema = z.object({
 });
 
 export const analyticsEventSchema = z.object({
-  event_type: z.enum(['page_view', 'section_view', 'project_click', 'social_click']),
+  event_type: z.enum([
+    'page_view',
+    'section_view',
+    'project_click',
+    'social_click',
+    'certificate_click',
+  ]),
   path: z.string().trim().min(1).max(200).default('/'),
   section_id: z.string().trim().max(60).nullable().optional(),
-  target_label: z.string().trim().max(100).nullable().optional(),
+  target_label: z.string().trim().max(120).nullable().optional(),
   project_id: z.string().uuid().nullable().optional(),
   device_type: z.enum(['desktop', 'tablet', 'mobile']).default('desktop'),
 });
 
 export const contentSectionSchema = z.object({
-  section_key: z.enum(['hero', 'about', 'skills', 'social_links', 'timeline', 'footer']),
+  section_key: z.enum([
+    'general',
+    'intro',
+    'hero',
+    'about',
+    'skills',
+    'certificates',
+    'social_links',
+    'timeline',
+    'branding',
+    'navigation',
+    'seo',
+    'footer',
+  ]),
   data: z.record(z.string(), z.unknown()),
 });

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ImageFramingConfig, PortfolioContentData } from '@/types/database';
 import { trackPortfolioEvent } from './AnalyticsTracker';
 import { FramedImage } from './FramedImage';
+import { TiltCard } from './TiltCard';
 
 interface HeroSectionProps {
   hero: PortfolioContentData['hero'];
@@ -64,11 +65,15 @@ export function HeroSection({ hero, social, portraitFraming, introOpen }: HeroSe
   const socialItems = [
     { key: 'linkedin', label: 'LinkedIn', icon: '#icon-linkedin', url: social.linkedin_url },
     { key: 'github', label: 'GitHub', icon: '#icon-github', url: social.github_url },
-    { key: 'linktree', label: 'Linktree', icon: '#icon-linktree', url: social.linktree_url },
+    ...(social.linktree_url
+      ? [{ key: 'linktree', label: 'Linktree', icon: '#icon-linktree', url: social.linktree_url }]
+      : []),
   ];
 
   const hasPendingSocials = socialItems.some((item) => !item.url);
   const cvAvailable = Boolean(hero.cv_url && hero.cv_public_approved);
+
+  if (!hero.visible) return null;
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -158,7 +163,7 @@ export function HeroSection({ hero, social, portraitFraming, introOpen }: HeroSe
 
           <div className="hero__actions">
             <a className="btn btn--primary" href="#projects">
-              Explore Projects
+              {hero.primary_cta_label || 'Explore Projects'}
               <svg
                 className="icon icon--sm"
                 viewBox="0 0 24 24"
@@ -236,46 +241,49 @@ export function HeroSection({ hero, social, portraitFraming, introOpen }: HeroSe
         </div>
 
         <div className="hero__plate-wrap">
-          <figure className="portrait-plate">
-            {hero.slips[0] && <span className="slip slip--one">{hero.slips[0]}</span>}
-            {hero.slips[1] && <span className="slip slip--two">{hero.slips[1]}</span>}
-            {hero.slips[2] && <span className="slip slip--three">{hero.slips[2]}</span>}
-            <div className="portrait-plate__frame">
-              {hero.portrait_url ? (
-                <FramedImage
-                  src={hero.portrait_url}
-                  alt={hero.portrait_alt || 'Portrait of Mariam Sayed'}
-                  framing={portraitFraming}
-                />
-              ) : (
-                <>
-                  <span className="portrait-plate__meta">
-                    <span>Portrait</span>
-                    <span>[CONTENT NEEDED]</span>
-                  </span>
-                  <svg
-                    className="portrait-plate__mark"
-                    viewBox="0 0 48 48"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href="#mark-mariam" />
-                  </svg>
-                  <span className="portrait-plate__arabic" lang="ar" aria-hidden="true">
-                    م
-                  </span>
-                </>
-              )}
-            </div>
-            <figcaption className="portrait-plate__caption">
-              <span>{hero.portrait_url ? 'Mariam Sayed' : 'Photo & alt text: [CONTENT NEEDED]'}</span>
-              <span>Plate 4:5</span>
-            </figcaption>
-          </figure>
+          <TiltCard maxTilt={6}>
+            <figure className="portrait-plate">
+              {hero.slips[0] && <span className="slip slip--one">{hero.slips[0]}</span>}
+              {hero.slips[1] && <span className="slip slip--two">{hero.slips[1]}</span>}
+              {hero.slips[2] && <span className="slip slip--three">{hero.slips[2]}</span>}
+              <div className="portrait-plate__frame">
+                {hero.portrait_url ? (
+                  <FramedImage
+                    src={hero.portrait_url}
+                    alt={hero.portrait_alt || 'Portrait of Mariam Sayed'}
+                    framing={portraitFraming}
+                  />
+                ) : (
+                  <>
+                    <span className="portrait-plate__meta">
+                      <span>Portrait</span>
+                      <span>Image unavailable</span>
+                    </span>
+                    <svg
+                      className="portrait-plate__mark"
+                      viewBox="0 0 48 48"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#mark-mariam" />
+                    </svg>
+                    <span className="portrait-plate__arabic" lang="ar" aria-hidden="true">
+                      م
+                    </span>
+                  </>
+                )}
+              </div>
+              <figcaption className="portrait-plate__caption">
+                <span></span>
+                <span>ℳ💌</span>
+              </figcaption>
+            </figure>
+          </TiltCard>
         </div>
       </div>
 
       <div className="container hero__footer">
+        <span></span>
         <a className="scroll-cue" href="#about">
           <svg
             className="icon icon--sm"
@@ -292,9 +300,7 @@ export function HeroSection({ hero, social, portraitFraming, introOpen }: HeroSe
           </svg>
           <span>Continue to About</span>
         </a>
-        <span className="scroll-cue__range" aria-hidden="true">
-          Index 00—05
-        </span>
+        <span></span>
       </div>
     </section>
   );

@@ -300,6 +300,27 @@
   cursor: grabbing;
 }
 
+.frame-editor__crosshair-h,
+.frame-editor__crosshair-v {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.frame-editor__crosshair-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.frame-editor__crosshair-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
 .frame-editor__img {
   position: absolute;
   top: 50%;

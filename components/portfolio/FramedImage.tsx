@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ImageFramingConfig } from '@/types/database';
+import { getFramedImageStyle, type NaturalDimensions } from '@/lib/utils/framing';
 
 interface FramedImageProps {
   src: string;
@@ -12,6 +13,8 @@ interface FramedImageProps {
 
 export function FramedImage({ src, alt, framing, className = '' }: FramedImageProps) {
   const [isMobile, setIsMobile] = useState(false);
+  const [natural, setNatural] = useState<NaturalDimensions>({ width: 0, height: 0 });
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -20,6 +23,13 @@ export function FramedImage({ src, alt, framing, className = '' }: FramedImagePr
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setNatural({ width: img.naturalWidth, height: img.naturalHeight });
+    }
+  }, [src]);
 
   if (!framing) {
     return (
@@ -35,28 +45,26 @@ export function FramedImage({ src, alt, framing, className = '' }: FramedImagePr
   }
 
   const transform = isMobile ? framing.mobile_transform : framing.desktop_transform;
-  const frameW = isMobile ? framing.mobile_frame_width : framing.frame_width;
-  const frameH = isMobile ? framing.mobile_frame_height : framing.frame_height;
+  const frame = isMobile
+    ? { width: framing.mobile_frame_width, height: framing.mobile_frame_height }
+    : { width: framing.frame_width, height: framing.frame_height };
 
-  // Convert stored pixel offsets relative to reference frame dimensions into
-  // percentage shifts so the image scales identically at any responsive width.
-  const shiftXPct = (transform.offsetX / frameW) * 100;
-  const shiftYPct = (transform.offsetY / frameH) * 100;
+  const style = getFramedImageStyle(natural, frame, transform);
 
   return (
     <div className={`framed-media ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
-        className="framed-media__img"
         loading="lazy"
-        style={{
-          minWidth: '100%',
-          minHeight: '100%',
-          width: 'auto',
-          height: 'auto',
-          transform: `translate(calc(-50% + ${shiftXPct}%), calc(-50% + ${shiftYPct}%)) scale(${transform.zoom})`,
+        style={style}
+        onLoad={(e) => {
+          const el = e.currentTarget;
+          if (el.naturalWidth > 0 && el.naturalHeight > 0) {
+            setNatural({ width: el.naturalWidth, height: el.naturalHeight });
+          }
         }}
       />
     </div>

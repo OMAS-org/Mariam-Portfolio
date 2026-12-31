@@ -2,6 +2,15 @@ import { createSupabaseServerClient } from './server';
 
 export const PORTFOLIO_BUCKET = 'portfolio-assets';
 
+export type AssetFolder =
+  | 'profile'
+  | 'projects'
+  | 'certificates'
+  | 'documents'
+  | 'branding'
+  | 'logos'
+  | 'other';
+
 const ALLOWED_MIME_TYPES = new Set([
   'image/webp',
   'image/png',
@@ -22,7 +31,7 @@ export function sanitizeStorageFilename(name: string): string {
 
 export async function uploadPortfolioAsset(
   file: File,
-  folder: 'profile' | 'projects' | 'documents' | 'logos' | 'other'
+  folder: AssetFolder
 ): Promise<{ path: string; publicUrl: string }> {
   if (!ALLOWED_MIME_TYPES.has(file.type)) {
     throw new Error(`Unsupported file type: ${file.type || 'unknown'}`);
@@ -39,18 +48,27 @@ export async function uploadPortfolioAsset(
   const cleanName = sanitizeStorageFilename(file.name) || 'asset';
   const objectPath = `${folder}/${Date.now()}-${cleanName}`;
 
-  const { error } = await supabase.storage
-    .from(PORTFOLIO_BUCKET)
-    .upload(objectPath, file, {
-      contentType: file.type,
-      upsert: false,
-    });
+  const { error } = await supabase.storage.from(PORTFOLIO_BUCKET).upload(objectPath, file, {
+    contentType: file.type,
+    upsert: false,
+  });
 
   if (error) {
     throw new Error(`Storage upload failed: ${error.message}`);
   }
 
   const { data } = supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(objectPath);
+
+  // Record metadata in media_assets table (best-effort if table exists)
+  await supabase.from('media_assets').insert({
+    file_name: cleanName,
+    folder,
+    mime_type: file.type,
+    size_bytes: file.size,
+    storage_path: objectPath,
+    public_url: data.publicUrl,
+  });
+
   return {
     path: objectPath,
     publicUrl: data.publicUrl,
@@ -66,4 +84,5 @@ export async function deletePortfolioAsset(objectPath: string): Promise<void> {
   if (error) {
     throw new Error(`Storage delete failed: ${error.message}`);
   }
+  await supabase.from('media_assets').delete().eq('storage_path', objectPath);
 }

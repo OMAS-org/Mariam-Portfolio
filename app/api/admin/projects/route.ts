@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/supabase/auth';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -72,5 +73,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePath('/');
   return NextResponse.json({ project: data }, { status: 201 });
 }

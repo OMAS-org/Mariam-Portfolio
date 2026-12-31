@@ -7,9 +7,10 @@ interface Particle {
   y: number;
   vx: number;
   vy: number;
-  r: number;
-  glyph: string;
-  colorKey: 'ink' | 'accent' | 'secondary';
+  size: number;
+  alpha: number;
+  currentAlpha: number;
+  isStar: boolean;
 }
 
 export function AmbientBackground() {
@@ -23,50 +24,50 @@ export function AmbientBackground() {
 
     const root = document.documentElement;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
     let width = 1;
     let height = 1;
     let particles: Particle[] = [];
-    const pointer = { x: -9999, y: -9999, active: false };
+    const mouse = { x: -1000, y: -1000, pressed: false };
+    const offset = { x: 0, y: 0, targetX: 0, targetY: 0 };
     let rafId: number | null = null;
-    let lastFrame = 0;
+    let resizeTimer = 0;
 
-    function readColors() {
-      const computed = window.getComputedStyle(root);
-      return {
-        ink: computed.getPropertyValue('--color-ink').trim() || '#1d1a16',
-        accent: computed.getPropertyValue('--color-accent').trim() || '#a63d2a',
-        secondary: computed.getPropertyValue('--color-secondary').trim() || '#1f5c58',
-      };
+    function getPalette() {
+      const isDark = root.dataset.theme === 'dark';
+      return isDark
+        ? {
+            primaryRgb: '172, 117, 255', // #AC75FF
+            hexGlow: '#D9BFFF',
+            strokeRgb: '182, 166, 220',
+          }
+        : {
+            primaryRgb: '116, 68, 227', // #7444E3
+            hexGlow: '#4922AE',
+            strokeRgb: '90, 82, 115',
+          };
     }
 
-    let colors = readColors();
+    let palette = getPalette();
 
     function shouldAnimate() {
       return !reducedMotion.matches && !document.hidden;
     }
 
-    function buildParticles() {
-      particles = [];
-      const area = width * height;
-      const count = coarsePointer
-        ? Math.max(18, Math.min(Math.floor(area / 26000), 34))
-        : Math.max(28, Math.min(Math.floor(area / 18000), 72));
-
-      for (let i = 0; i < count; i += 1) {
-        const isGlyph = i % 6 === 0;
-        const isAccent = i % 5 === 0;
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * (coarsePointer ? 0.22 : 0.35),
-          vy: (Math.random() - 0.5) * (coarsePointer ? 0.22 : 0.35),
-          r: isAccent ? 2.4 : 1.5,
-          glyph: isGlyph ? (Math.random() > 0.5 ? '1' : '0') : '',
-          colorKey: isAccent ? 'accent' : i % 3 === 0 ? 'secondary' : 'ink',
-        });
-      }
+    function createParticle(): Particle {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 0.3 + 0.1;
+      const alpha = Math.random() * 0.5 + 0.1;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: Math.random() * 2 + 1,
+        alpha,
+        currentAlpha: alpha,
+        isStar: Math.random() > 0.9,
+      };
     }
 
     function resize() {
@@ -77,132 +78,190 @@ export function AmbientBackground() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildParticles();
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
     }
 
-    function draw(animatePositions: boolean) {
+    function initParticles() {
+      resize();
+      particles = [];
+      const numParticles = Math.min(Math.floor((width * height) / 10000), 100);
+      for (let i = 0; i < numParticles; i += 1) {
+        particles.push(createParticle());
+      }
+    }
+
+    function drawConnections(ox: number, oy: number) {
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-      const maxDistSq = coarsePointer ? 9500 : 14500;
-      const pointerRadius = 175;
-      const pointerActive = pointer.active && !coarsePointer && !reducedMotion.matches;
-
+      ctx.shadowBlur = 0;
       for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
-        if (animatePositions) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-
-          if (pointerActive) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
-            const dSq = dx * dx + dy * dy;
-            if (dSq > 1 && dSq < pointerRadius * pointerRadius) {
-              const d = Math.sqrt(dSq);
-              const push = (1 - d / pointerRadius) * 1.4;
-              p.x += (dx / d) * push;
-              p.y += (dy / d) * push;
-            }
-          }
-        }
-
-        if (p.glyph) {
-          ctx.font = '11px ui-monospace, "SFMono-Regular", Consolas, monospace';
-          ctx.fillStyle = colors[p.colorKey];
-          ctx.globalAlpha = 0.22;
-          ctx.fillText(p.glyph, p.x, p.y);
-        } else {
-          ctx.fillStyle = colors[p.colorKey];
-          ctx.globalAlpha = p.colorKey === 'accent' ? 0.35 : 0.2;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
         for (let j = i + 1; j < particles.length; j += 1) {
-          const q = particles[j];
-          const lx = p.x - q.x;
-          const ly = p.y - q.y;
-          const distSq = lx * lx + ly * ly;
-          if (distSq < maxDistSq) {
-            ctx.strokeStyle =
-              p.colorKey === 'accent' || q.colorKey === 'accent' ? colors.accent : colors.secondary;
-            ctx.globalAlpha = (1 - distSq / maxDistSq) * 0.14;
-            ctx.lineWidth = 1;
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 12000) {
+            const opacity = 1 - distSq / 12000;
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${palette.strokeRgb}, ${opacity * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x + ox, particles[i].y + oy);
+            ctx.lineTo(particles[j].x + ox, particles[j].y + oy);
             ctx.stroke();
           }
         }
       }
-      ctx.globalAlpha = 1;
     }
 
-    function frame(now: number) {
+    function drawFrame(stepParticles: boolean) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      offset.x += (offset.targetX - offset.x) * 0.05;
+      offset.y += (offset.targetY - offset.y) * 0.05;
+      const ox = offset.x * 0.15;
+      const oy = offset.y * 0.15;
+
+      if (stepParticles) {
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const dx = p.x - (mouse.x - ox);
+          const dy = p.y - (mouse.y - oy);
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist > 0.001 && dist < 200) {
+            const force = (200 - dist) / 200;
+            p.x += (dx / dist) * force * 1.5;
+            p.y += (dy / dist) * force * 1.5;
+            p.currentAlpha = Math.min(p.alpha + force * 0.5, 1);
+          } else {
+            p.currentAlpha = p.alpha;
+          }
+
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+        }
+      }
+
+      drawConnections(ox, oy);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        ctx.beginPath();
+        ctx.arc(p.x + ox, p.y + oy, p.isStar ? p.size * 1.5 : p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${palette.primaryRgb}, ${p.currentAlpha})`;
+        if (p.isStar) {
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = palette.hexGlow;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    }
+
+    function animate() {
       rafId = null;
       if (!shouldAnimate()) return;
-      if (now - lastFrame >= 33) {
-        lastFrame = now;
-        draw(true);
-      }
-      rafId = window.requestAnimationFrame(frame);
+      drawFrame(true);
+      rafId = window.requestAnimationFrame(animate);
     }
 
     function sync() {
       if (shouldAnimate()) {
         if (rafId === null) {
-          lastFrame = 0;
-          rafId = window.requestAnimationFrame(frame);
+          rafId = window.requestAnimationFrame(animate);
         }
       } else {
         if (rafId !== null) {
           window.cancelAnimationFrame(rafId);
           rafId = null;
         }
-        draw(false);
+        drawFrame(false);
       }
     }
 
     const themeObserver = new MutationObserver(() => {
-      colors = readColors();
-      if (!shouldAnimate()) draw(false);
+      palette = getPalette();
+      if (!shouldAnimate()) drawFrame(false);
     });
     themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
-    function onPointerMove(event: PointerEvent) {
-      if (coarsePointer || reducedMotion.matches || event.pointerType === 'touch') return;
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
+    function onMouseMove(e: MouseEvent) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (mouse.pressed && !reducedMotion.matches) {
+        offset.targetX += e.movementX * 0.2;
+        offset.targetY += e.movementY * 0.2;
+      }
     }
 
-    function onPointerLeave() {
-      pointer.active = false;
+    function onMouseDown() {
+      mouse.pressed = true;
+    }
+
+    function onMouseUp() {
+      mouse.pressed = false;
+    }
+
+    function onTouchStart(e: TouchEvent) {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+        mouse.pressed = true;
+      }
+    }
+
+    function onTouchMove(e: TouchEvent) {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }
+
+    function onTouchEnd() {
+      mouse.pressed = false;
+      mouse.x = -1000;
+      mouse.y = -1000;
     }
 
     function onResize() {
-      resize();
-      sync();
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        initParticles();
+        sync();
+      }, 200);
     }
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    root.addEventListener('pointerleave', onPointerLeave, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mousedown', onMouseDown, { passive: true });
+    document.addEventListener('mouseup', onMouseUp, { passive: true });
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: true });
+    document.addEventListener('touchend', onTouchEnd, { passive: true });
     document.addEventListener('visibilitychange', sync);
     reducedMotion.addEventListener('change', sync);
 
-    resize();
+    initParticles();
     sync();
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(resizeTimer);
       themeObserver.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      root.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('touchend', onTouchEnd);
       document.removeEventListener('visibilitychange', sync);
       reducedMotion.removeEventListener('change', sync);
     };

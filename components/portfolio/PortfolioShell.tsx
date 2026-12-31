@@ -1,12 +1,18 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { ImageFramingConfig, PortfolioContentData, ProjectRecord } from '@/types/database';
+import type {
+  CertificateRecord,
+  ImageFramingConfig,
+  PortfolioContentData,
+  ProjectRecord,
+} from '@/types/database';
 import { AboutSection } from './AboutSection';
 import { AmbientBackground } from './AmbientBackground';
 import { AnalyticsTracker } from './AnalyticsTracker';
 import { BackToTop } from './BackToTop';
 import { BinaryIntro } from './BinaryIntro';
+import { CertificatesSection } from './CertificatesSection';
 import { ContactSection } from './ContactSection';
 import { CustomCursor } from './CustomCursor';
 import { FooterSection } from './FooterSection';
@@ -20,13 +26,20 @@ import { TimelineSection } from './TimelineSection';
 interface PortfolioShellProps {
   content: PortfolioContentData;
   projects: ProjectRecord[];
+  certificates: CertificateRecord[];
   framingByKey: Record<string, ImageFramingConfig>;
 }
 
-export function PortfolioShell({ content, projects, framingByKey }: PortfolioShellProps) {
-  const [introOpen, setIntroOpen] = useState(true);
+export function PortfolioShell({
+  content,
+  projects,
+  certificates,
+  framingByKey,
+}: PortfolioShellProps) {
+  const [introOpen, setIntroOpen] = useState(content.intro.enabled !== false);
   const handleOpened = useCallback(() => setIntroOpen(false), []);
-  const showTimeline = content.timeline.enabled && content.timeline.entries.length > 0;
+  const showTimeline =
+    content.timeline.enabled && content.timeline.entries.some((e) => e.visible !== false);
 
   return (
     <>
@@ -35,9 +48,15 @@ export function PortfolioShell({ content, projects, framingByKey }: PortfolioShe
       </a>
 
       <SvgSprite />
-      <BinaryIntro onOpened={handleOpened} />
+      <BinaryIntro introConfig={content.intro} onOpened={handleOpened} />
       <AmbientBackground />
-      <Navbar visible={!introOpen} showTimeline={showTimeline} />
+      <Navbar
+        visible={!introOpen}
+        showTimeline={showTimeline}
+        displayName={content.general.display_name}
+        logoUrl={content.branding.logo_url}
+        navItems={content.navigation.items}
+      />
       <CustomCursor />
       <AnalyticsTracker />
 
@@ -55,16 +74,23 @@ export function PortfolioShell({ content, projects, framingByKey }: PortfolioShe
           framingByKey={framingByKey}
           githubUrl={content.social_links.github_url}
         />
-        <TimelineSection timeline={content.timeline} />
+        <CertificatesSection
+          certificates={certificates}
+          config={content.certificates}
+          sectionNum="04"
+        />
+        <TimelineSection timeline={content.timeline} sectionNum="05" />
         <ContactSection
           social={content.social_links}
-          cvUrl={content.hero.cv_url}
-          cvApproved={content.hero.cv_public_approved}
-          sectionNum={showTimeline ? '05' : '04'}
+          sectionNum={showTimeline ? '06' : '05'}
         />
       </main>
 
-      <FooterSection footer={content.footer} />
+      <FooterSection
+        footer={content.footer}
+        displayName={content.general.display_name}
+        logoUrl={content.branding.logo_url}
+      />
       <BackToTop />
     </>
   );

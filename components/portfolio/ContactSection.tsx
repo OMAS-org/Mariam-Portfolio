@@ -1,56 +1,21 @@
 'use client';
 
+import { Mail } from 'lucide-react';
 import type { PortfolioContentData } from '@/types/database';
 import { trackPortfolioEvent } from './AnalyticsTracker';
+import { TiltCard } from './TiltCard';
 
 interface ContactSectionProps {
   social: PortfolioContentData['social_links'];
-  cvUrl: string | null;
-  cvApproved: boolean;
   sectionNum: string;
 }
 
-export function ContactSection({ social, cvUrl, cvApproved, sectionNum }: ContactSectionProps) {
-  const rows = [
-    {
-      label: 'Email',
-      value: social.email,
-      href: social.email ? `mailto:${social.email}` : null,
-      kind: 'Public address',
-      key: 'email',
-    },
-    {
-      label: 'GitHub',
-      value: social.github_url,
-      href: social.github_url,
-      kind: 'Profile URL',
-      key: 'github',
-    },
-    {
-      label: 'LinkedIn',
-      value: social.linkedin_url,
-      href: social.linkedin_url,
-      kind: 'Profile URL',
-      key: 'linkedin',
-    },
-    {
-      label: 'Linktree',
-      value: social.linktree_url,
-      href: social.linktree_url,
-      kind: 'Profile URL',
-      key: 'linktree',
-    },
-    {
-      label: 'CV / résumé',
-      value: cvUrl && cvApproved ? 'Download PDF' : null,
-      href: cvUrl && cvApproved ? cvUrl : null,
-      kind: 'PDF',
-      key: 'cv',
-    },
-  ];
+export function ContactSection({ social, sectionNum }: ContactSectionProps) {
+  const emailHref = social.email ? `mailto:${social.email}` : null;
+  const linkedinHref = social.linkedin_url;
 
   return (
-    <section className="section" id="contact" aria-labelledby="contact-title">
+    <section className="section section--sunk" id="contact" aria-labelledby="contact-title">
       <div className="container contact-grid">
         <div className="contact-intro">
           <header className="section-head">
@@ -58,51 +23,66 @@ export function ContactSection({ social, cvUrl, cvApproved, sectionNum }: Contac
             <h2 className="section-title" id="contact-title">
               Contact
             </h2>
-            <p className="section-aside">Direct channels only. No contact form.</p>
           </header>
-          <p className="contact-prompt">
-            {social.contact_prompt === '[CONTENT NEEDED]' ? (
-              <>
-                Preferred contact method and how to address Mariam Sayed:{' '}
-                <span className="needs">[CONTENT NEEDED]</span>
-              </>
-            ) : (
-              social.contact_prompt
-            )}
-          </p>
+          <p className="contact-prompt">{social.contact_prompt}</p>
         </div>
 
-        <div>
-          <ul className="contact-list" aria-label="Contact channels">
-            {rows.map((row) => (
-              <li
-                key={row.key}
-                className={`paper-card contact-row${row.href ? '' : ' is-pending'}`}
+        <div className="contact-cards-grid" aria-label="Contact channels">
+          {emailHref && (
+            <TiltCard maxTilt={7}>
+              <a
+                href={emailHref}
+                className="contact-vcard"
+                aria-label="Email Mariam Sayed"
+                onClick={() =>
+                  trackPortfolioEvent({
+                    event_type: 'social_click',
+                    target_label: 'contact:email',
+                  })
+                }
               >
-                <span className="contact-row__label">{row.label}</span>
-                <span className="contact-row__value">
-                  {row.href ? (
-                    <a
-                      href={row.href}
-                      target={row.key === 'email' ? undefined : '_blank'}
-                      rel={row.key === 'email' ? undefined : 'noopener noreferrer'}
-                      onClick={() =>
-                        trackPortfolioEvent({
-                          event_type: 'social_click',
-                          target_label: `contact:${row.key}`,
-                        })
-                      }
-                    >
-                      {row.value}
-                    </a>
-                  ) : (
-                    <span className="needs">[CONTENT NEEDED]</span>
-                  )}
+                <span className="contact-vcard__icon" aria-hidden="true">
+                  <Mail size={26} strokeWidth={1.85} />
                 </span>
-                <span className="contact-row__kind">{row.kind}</span>
-              </li>
-            ))}
-          </ul>
+                <span className="contact-vcard__title">Email</span>
+              </a>
+            </TiltCard>
+          )}
+
+          {linkedinHref && (
+            <TiltCard maxTilt={7}>
+              <a
+                href={linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-vcard"
+                aria-label="LinkedIn profile of Mariam Sayed"
+                onClick={() =>
+                  trackPortfolioEvent({
+                    event_type: 'social_click',
+                    target_label: 'contact:linkedin',
+                  })
+                }
+              >
+                <span className="contact-vcard__icon" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.85"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <use href="#icon-linkedin" />
+                  </svg>
+                </span>
+                <span className="contact-vcard__title">LinkedIn</span>
+              </a>
+            </TiltCard>
+          )}
         </div>
       </div>
     </section>

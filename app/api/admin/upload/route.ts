@@ -1,8 +1,16 @@
 import { NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/supabase/auth';
-import { uploadPortfolioAsset } from '@/lib/supabase/storage';
+import { uploadPortfolioAsset, type AssetFolder } from '@/lib/supabase/storage';
 
-const VALID_FOLDERS = new Set(['profile', 'projects', 'documents', 'logos', 'other']);
+const VALID_FOLDERS = new Set<AssetFolder>([
+  'profile',
+  'projects',
+  'certificates',
+  'documents',
+  'branding',
+  'logos',
+  'other',
+]);
 
 export async function POST(request: Request) {
   const session = await getAdminSession();
@@ -18,10 +26,8 @@ export async function POST(request: Request) {
   }
 
   const file = formData.get('file');
-  const rawFolder = String(formData.get('folder') || 'other');
-  const folder = VALID_FOLDERS.has(rawFolder)
-    ? (rawFolder as 'profile' | 'projects' | 'documents' | 'logos' | 'other')
-    : 'other';
+  const rawFolder = String(formData.get('folder') || 'other') as AssetFolder;
+  const folder: AssetFolder = VALID_FOLDERS.has(rawFolder) ? rawFolder : 'other';
 
   if (!(file instanceof File)) {
     return NextResponse.json({ error: 'Missing file upload' }, { status: 400 });

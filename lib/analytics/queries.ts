@@ -7,6 +7,7 @@ export interface AnalyticsOverview {
   totalSectionViews: number;
   totalProjectClicks: number;
   totalSocialClicks: number;
+  totalCertificateClicks: number;
   daily: AnalyticsDailyAggregate[];
   byDevice: Array<{ name: string; value: number }>;
   topTargets: Array<{ target: string; clicks: number }>;
@@ -18,6 +19,7 @@ const EMPTY_OVERVIEW: AnalyticsOverview = {
   totalSectionViews: 0,
   totalProjectClicks: 0,
   totalSocialClicks: 0,
+  totalCertificateClicks: 0,
   daily: [],
   byDevice: [],
   topTargets: [],
@@ -53,6 +55,7 @@ export async function getAnalyticsOverview(days: 7 | 30 | 90 = 30): Promise<Anal
   let totalSectionViews = 0;
   let totalProjectClicks = 0;
   let totalSocialClicks = 0;
+  let totalCertificateClicks = 0;
 
   for (const ev of typed) {
     const day = ev.created_at.slice(0, 10);
@@ -62,6 +65,7 @@ export async function getAnalyticsOverview(days: 7 | 30 | 90 = 30): Promise<Anal
       section_views: 0,
       project_clicks: 0,
       social_clicks: 0,
+      certificate_clicks: 0,
     };
 
     if (ev.event_type === 'page_view') {
@@ -76,12 +80,20 @@ export async function getAnalyticsOverview(days: 7 | 30 | 90 = 30): Promise<Anal
     } else if (ev.event_type === 'social_click') {
       totalSocialClicks += 1;
       agg.social_clicks += 1;
+    } else if (ev.event_type === 'certificate_click') {
+      totalCertificateClicks += 1;
+      agg.certificate_clicks += 1;
     }
 
     dayMap.set(day, agg);
     deviceMap.set(ev.device_type, (deviceMap.get(ev.device_type) ?? 0) + 1);
 
-    if (ev.target_label && (ev.event_type === 'project_click' || ev.event_type === 'social_click')) {
+    if (
+      ev.target_label &&
+      (ev.event_type === 'project_click' ||
+        ev.event_type === 'social_click' ||
+        ev.event_type === 'certificate_click')
+    ) {
       targetMap.set(ev.target_label, (targetMap.get(ev.target_label) ?? 0) + 1);
     }
   }
@@ -98,6 +110,7 @@ export async function getAnalyticsOverview(days: 7 | 30 | 90 = 30): Promise<Anal
     totalSectionViews,
     totalProjectClicks,
     totalSocialClicks,
+    totalCertificateClicks,
     daily,
     byDevice,
     topTargets,

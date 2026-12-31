@@ -1,20 +1,34 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { PortfolioContentData } from '@/types/database';
 
 interface BinaryIntroProps {
+  introConfig?: PortfolioContentData['intro'];
   onOpened: () => void;
 }
 
-export function BinaryIntro({ onOpened }: BinaryIntroProps) {
+export function BinaryIntro({ introConfig, onOpened }: BinaryIntroProps) {
+  const welcomeLabel = introConfig?.welcome_label || 'Welcome to';
+  const headline = introConfig?.headline || 'Discover the Portfolio';
+  const invitationText =
+    introConfig?.invitation_text ||
+    'Digital Portfolio. crafted with care.';
+  const ctaLabel = introConfig?.cta_label || 'Enter Portfolio';
+
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const rainRef = useRef<HTMLCanvasElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
-  const [helloText, setHelloText] = useState('Hello');
-  const [titleText, setTitleText] = useState('Mariam Sayed');
+  const [helloText, setHelloText] = useState(welcomeLabel);
+  const [titleText, setTitleText] = useState(headline);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
+    if (introConfig && introConfig.enabled === false) {
+      onOpened();
+      return;
+    }
+
     const dialog = dialogRef.current;
     const canvas = rainRef.current;
     if (!dialog || typeof dialog.showModal !== 'function') {
@@ -48,7 +62,6 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
       }
     }
 
-    // Binary rain setup
     const ctx = canvas?.getContext('2d') ?? null;
     let rafId: number | null = null;
     let width = 1;
@@ -63,11 +76,12 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
     const computed = window.getComputedStyle(root);
     const isDark = root.dataset.theme === 'dark';
     const colors = [
-      computed.getPropertyValue('--color-accent').trim() || '#a63d2a',
-      computed.getPropertyValue('--color-secondary').trim() || '#1f5c58',
-      computed.getPropertyValue('--color-ink').trim() || '#1d1a16',
+      computed.getPropertyValue('--brand-primary').trim() || '#7444e3',
+      computed.getPropertyValue('--brand-bright').trim() || '#ac75ff',
+      computed.getPropertyValue('--brand-deep').trim() || '#4922ae',
+      computed.getPropertyValue('--color-ink').trim() || '#1e1733',
     ];
-    const fadeFill = isDark ? 'rgba(23, 21, 18, 0.12)' : 'rgba(244, 239, 229, 0.14)';
+    const fadeFill = isDark ? 'rgba(24, 17, 43, 0.13)' : 'rgba(246, 247, 251, 0.15)';
 
     function resizeRain() {
       if (!canvas || !ctx) return;
@@ -93,7 +107,7 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
         for (let r = 0; r < rows; r += 3) {
           const bit = (i + r) % 2 === 0 ? '0' : '1';
           ctx.fillStyle = (i + r) % 5 === 0 ? colors[0] : colors[1];
-          ctx.globalAlpha = 0.16;
+          ctx.globalAlpha = 0.18;
           ctx.fillText(bit, i * fontSize, r * fontSize);
         }
       }
@@ -114,8 +128,9 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
         for (let i = 0; i < columns; i += 1) {
           const bit = Math.random() > 0.5 ? '1' : '0';
           const y = drops[i] * fontSize;
-          const tint = i % 5 === 0 ? colors[0] : i % 3 === 0 ? colors[1] : colors[2];
-          ctx.globalAlpha = i % 5 === 0 ? 0.78 : 0.42;
+          const tint =
+            i % 7 === 0 ? colors[1] : i % 4 === 0 ? colors[0] : i % 3 === 0 ? colors[2] : colors[3];
+          ctx.globalAlpha = i % 5 === 0 ? 0.8 : 0.42;
           ctx.fillStyle = tint;
           ctx.fillText(bit, i * fontSize, y);
 
@@ -137,7 +152,6 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
       rafId = window.requestAnimationFrame(stepRain);
     }
 
-    // Binary decode effect for Hello and Mariam Sayed
     if (!reducedMotion.matches) {
       const start = window.performance.now();
       const decode = (target: string, duration: number, setter: (v: string) => void) => {
@@ -159,8 +173,8 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
         };
         window.requestAnimationFrame(tick);
       };
-      decode('Hello', 550, setHelloText);
-      decode('Mariam Sayed', 950, setTitleText);
+      decode(welcomeLabel, 500, setHelloText);
+      decode(headline, 950, setTitleText);
     }
 
     function onCancel(event: Event) {
@@ -191,7 +205,7 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
       window.removeEventListener('resize', onResize);
       root.classList.remove('intro-lock');
     };
-  }, [onOpened]);
+  }, [onOpened, introConfig, welcomeLabel, headline]);
 
   function handleOpenPortfolio() {
     const dialog = dialogRef.current;
@@ -226,6 +240,10 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
     window.setTimeout(finish, 900);
   }
 
+  if (introConfig && introConfig.enabled === false) {
+    return null;
+  }
+
   return (
     <dialog
       ref={dialogRef}
@@ -237,23 +255,17 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
       <canvas ref={rainRef} className="intro__rain" id="binary-rain" aria-hidden="true" />
       <div className="intro__vignette" aria-hidden="true" />
       <div className="intro__frame">
-        <div className="intro__top">
-          <span className="intro__brand">
-            <svg className="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <use href="#mark-mariam" />
-            </svg>
-            <span>01001101 · Mariam Sayed</span>
-          </span>
-          <span className="intro__meta">FCAI · Cairo University</span>
-        </div>
 
         <div className="intro__center">
           <p className="intro__hello">{helloText}</p>
           <h2 className="intro__title" id="intro-title">
             {titleText}
           </h2>
+          <p className="intro__invitation" id="intro-sub">
+            {invitationText}
+          </p>
           <p className="intro__binary-line" aria-hidden="true">
-            01001000 01100101 01101100 01101100 01101111 · 01001101 01100001 01110010 01101001 01100001 01101101
+            01001101 01100001 01110010 01101001 01100001 01101101 · 00100000 01010011 01100001 01111001 01100101 01100100
           </p>
 
           <button
@@ -262,10 +274,10 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
             id="intro-open"
             type="button"
             onClick={handleOpenPortfolio}
-            aria-label="Open the portfolio of Mariam Sayed"
+            aria-label={ctaLabel}
           >
             <span className="intro__open-ring" aria-hidden="true" />
-            <span className="intro__open-text">Open the portfolio</span>
+            <span className="intro__open-text">{ctaLabel}</span>
             <svg
               className="icon icon--sm"
               viewBox="0 0 24 24"
@@ -280,13 +292,6 @@ export function BinaryIntro({ onOpened }: BinaryIntroProps) {
               <use href="#icon-arrow-right" />
             </svg>
           </button>
-        </div>
-
-        <div className="intro__bottom">
-          <span className="intro__note" id="intro-sub">
-            Computer Science Portfolio · Cairo University
-          </span>
-          <span className="intro__meta">Press Enter or click to open</span>
         </div>
       </div>
     </dialog>

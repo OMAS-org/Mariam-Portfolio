@@ -16,7 +16,7 @@ export default async function AdminDashboardPage() {
         <div>
           <h1 className="admin-title">Overview</h1>
           <p className="admin-subtitle">
-            Manage Mariam Sayed&apos;s portfolio projects, content, image framing, and real visitor analytics.
+            Central CMS for Mariam Sayed&apos;s portfolio — projects, certificates, skills, branding, media, and analytics.
           </p>
         </div>
         <Link href="/admin/projects" className="btn btn--primary">
@@ -30,35 +30,41 @@ export default async function AdminDashboardPage() {
           <div className="admin-stat__value">{bundle.projects.length}</div>
         </div>
         <div className="admin-stat">
+          <div className="admin-stat__label">Certificates</div>
+          <div className="admin-stat__value">{bundle.certificates.length}</div>
+        </div>
+        <div className="admin-stat">
           <div className="admin-stat__label">Page Views (30d)</div>
           <div className="admin-stat__value">{analytics.totalPageViews}</div>
         </div>
         <div className="admin-stat">
-          <div className="admin-stat__label">Project Clicks (30d)</div>
-          <div className="admin-stat__value">{analytics.totalProjectClicks}</div>
-        </div>
-        <div className="admin-stat">
           <div className="admin-stat__label">Supabase Status</div>
           <div className="admin-stat__value">
-            {bundle.supabaseConnected ? 'Connected' : 'Pending'}
+            {bundle.supabaseConnected ? 'Connected' : 'Local Fallback'}
           </div>
         </div>
       </div>
 
       <div className="admin-panel">
-        <h2 className="admin-panel__title">Quick Actions</h2>
+        <h2 className="admin-panel__title">CMS Modules</h2>
         <div className="frame-editor__tabs">
           <Link href="/admin/projects" className="btn btn--ghost">
             Projects &amp; Framing
           </Link>
+          <Link href="/admin/certificates" className="btn btn--ghost">
+            Certificates
+          </Link>
           <Link href="/admin/content" className="btn btn--ghost">
-            Edit Hero, About &amp; Skills
+            General, Hero, About, Skills &amp; Timeline
+          </Link>
+          <Link href="/admin/appearance" className="btn btn--ghost">
+            Branding, Intro, Nav &amp; SEO
+          </Link>
+          <Link href="/admin/media" className="btn btn--ghost">
+            Media Library
           </Link>
           <Link href="/admin/analytics" className="btn btn--ghost">
-            View Analytics
-          </Link>
-          <Link href="/admin/settings" className="btn btn--ghost">
-            Environment &amp; Setup
+            Analytics
           </Link>
         </div>
       </div>

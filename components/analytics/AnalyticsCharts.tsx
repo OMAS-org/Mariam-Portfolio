@@ -63,6 +63,13 @@ export function AnalyticsCharts({ overview }: AnalyticsChartsProps) {
                 stroke="var(--color-ink)"
                 strokeWidth={2}
               />
+              <Line
+                type="monotone"
+                dataKey="certificate_clicks"
+                name="Certificate Clicks"
+                stroke="var(--brand-bright)"
+                strokeWidth={2}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>

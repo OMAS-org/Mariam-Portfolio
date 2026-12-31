@@ -2,26 +2,27 @@ import type { PortfolioContentData } from '@/types/database';
 
 interface TimelineSectionProps {
   timeline: PortfolioContentData['timeline'];
+  sectionNum?: string;
 }
 
-export function TimelineSection({ timeline }: TimelineSectionProps) {
-  if (!timeline.enabled || timeline.entries.length === 0) {
+export function TimelineSection({ timeline, sectionNum = '05' }: TimelineSectionProps) {
+  const visibleEntries = timeline.entries.filter((e) => e.visible !== false);
+  if (!timeline.enabled || visibleEntries.length === 0) {
     return null;
   }
 
   return (
-    <section className="section section--sunk" id="timeline" aria-labelledby="timeline-title">
+    <section className="section" id="timeline" aria-labelledby="timeline-title">
       <div className="container">
         <header className="section-head">
-          <p className="section-kicker">04 — Experience</p>
+          <p className="section-kicker">{sectionNum} — Experience &amp; Education</p>
           <h2 className="section-title" id="timeline-title">
             Experience &amp; timeline
           </h2>
-          <p className="section-aside">Verified roles, education, and activities.</p>
         </header>
 
         <div className="timeline">
-          {timeline.entries.map((entry, idx) => (
+          {visibleEntries.map((entry, idx) => (
             <article className="timeline__item" key={entry.id}>
               <div className="timeline__marker" aria-hidden="true">
                 {String(idx + 1).padStart(2, '0')}
@@ -47,6 +48,18 @@ export function TimelineSection({ timeline }: TimelineSectionProps) {
                         {tech}
                       </span>
                     ))}
+                  </div>
+                )}
+                {entry.link && (
+                  <div className="project-actions" style={{ marginTop: '1rem' }}>
+                    <a
+                      href={entry.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--ghost"
+                    >
+                      Verify / Details
+                    </a>
                   </div>
                 )}
               </div>

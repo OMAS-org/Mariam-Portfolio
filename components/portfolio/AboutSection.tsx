@@ -6,17 +6,16 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ about, statusBadge }: AboutSectionProps) {
+  if (!about.visible) return null;
+
   return (
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container">
         <header className="section-head">
           <p className="section-kicker">01 — About</p>
           <h2 className="section-title" id="about-title">
-            About
+            {about.section_title || 'About'}
           </h2>
-          <p className="section-aside">
-            Confirmed facts and authored background only. Unverified fields remain marked [CONTENT NEEDED].
-          </p>
         </header>
 
         <div className="about-grid">

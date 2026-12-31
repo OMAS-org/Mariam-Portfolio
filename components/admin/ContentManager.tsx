@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { ImageFramingConfig, PortfolioContentData } from '@/types/database';
+import type { ImageFramingConfig, PortfolioContentData, TimelineEntry } from '@/types/database';
 import { FrameEditor } from '@/components/framing/FrameEditor';
 
 interface ContentManagerProps {
@@ -50,11 +50,98 @@ export function ContentManager({
     return data.publicUrl as string;
   }
 
+  function moveSkillGroup(index: number, delta: -1 | 1) {
+    const next = [...content.skills.groups];
+    const target = index + delta;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    setContent({ ...content, skills: { ...content.skills, groups: next } });
+  }
+
+  function moveTimelineEntry(index: number, delta: -1 | 1) {
+    const next = [...content.timeline.entries];
+    const target = index + delta;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+  }
+
   return (
     <div className="admin-form">
       {feedback && <div className="admin-alert admin-alert--info">{feedback}</div>}
 
-      {/* Hero Content */}
+      {/* 1. General Settings */}
+      <section className="admin-panel">
+        <h2 className="admin-panel__title">General Settings</h2>
+        <div className="admin-form">
+          <div className="admin-form-row">
+            <div className="admin-field">
+              <label htmlFor="gen-display">Public Display Name</label>
+              <input
+                id="gen-display"
+                value={content.general.display_name}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    general: { ...content.general, display_name: e.target.value },
+                  })
+                }
+              />
+            </div>
+            <div className="admin-field">
+              <label htmlFor="gen-title">Browser Site Title</label>
+              <input
+                id="gen-title"
+                value={content.general.site_title}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    general: { ...content.general, site_title: e.target.value },
+                  })
+                }
+              />
+            </div>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="gen-desc">Site Meta Description</label>
+            <textarea
+              id="gen-desc"
+              value={content.general.site_description}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  general: { ...content.general, site_description: e.target.value },
+                })
+              }
+            />
+          </div>
+          <div className="frame-editor__controls">
+            <label>
+              <input
+                type="checkbox"
+                checked={content.general.robots_index}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    general: { ...content.general, robots_index: e.target.checked },
+                  })
+                }
+              />{' '}
+              Allow search engine indexing
+            </label>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={savingSection === 'general'}
+              onClick={() => void saveSection('general')}
+            >
+              {savingSection === 'general' ? 'Saving...' : 'Save General Settings'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Hero Content */}
       <section className="admin-panel">
         <h2 className="admin-panel__title">Hero Section</h2>
         <div className="admin-form">
@@ -82,6 +169,39 @@ export function ContentManager({
                 }
               />
             </div>
+            <div className="admin-field">
+              <label htmlFor="hero-cta">Primary CTA Label</label>
+              <input
+                id="hero-cta"
+                value={content.hero.primary_cta_label}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    hero: { ...content.hero, primary_cta_label: e.target.value },
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="hero-rotator">Rotating Text (comma-separated)</label>
+            <input
+              id="hero-rotator"
+              value={content.hero.rotator_phrases.join(', ')}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  hero: {
+                    ...content.hero,
+                    rotator_phrases: e.target.value
+                      .split(',')
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  },
+                })
+              }
+            />
           </div>
 
           <div className="admin-field">
@@ -159,7 +279,7 @@ export function ContentManager({
                 }}
               />
             </div>
-            <div className="admin-field">
+            <div className="frame-editor__controls">
               <label>
                 <input
                   type="checkbox"
@@ -171,7 +291,20 @@ export function ContentManager({
                     })
                   }
                 />{' '}
-                Approve CV for public Download CV button
+                Approve CV for public download
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={content.hero.visible}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      hero: { ...content.hero, visible: e.target.checked },
+                    })
+                  }
+                />{' '}
+                Section visible
               </label>
             </div>
           </div>
@@ -192,8 +325,8 @@ export function ContentManager({
             <FrameEditor
               targetKey="hero:portrait"
               imageUrl={content.hero.portrait_url}
-              desktopFrame={{ width: 320, height: 400 }}
-              mobileFrame={{ width: 260, height: 325 }}
+              desktopFrame={{ width: 400, height: 500 }}
+              mobileFrame={{ width: 352, height: 440 }}
               initialConfig={framingByKey['hero:portrait'] ?? null}
               onSaved={(cfg) =>
                 setFramingByKey((prev) => ({ ...prev, [cfg.target_key]: cfg }))
@@ -203,24 +336,24 @@ export function ContentManager({
         )}
       </section>
 
-      {/* About Content */}
+      {/* 3. About Content */}
       <section className="admin-panel">
         <h2 className="admin-panel__title">About Section</h2>
         <div className="admin-form">
-          <div className="admin-field">
-            <label htmlFor="about-lead">Lead Statement</label>
-            <input
-              id="about-lead"
-              value={content.about.lead_statement}
-              onChange={(e) =>
-                setContent({
-                  ...content,
-                  about: { ...content.about, lead_statement: e.target.value },
-                })
-              }
-            />
-          </div>
           <div className="admin-form-row">
+            <div className="admin-field">
+              <label htmlFor="about-title-input">Section Title</label>
+              <input
+                id="about-title-input"
+                value={content.about.section_title}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    about: { ...content.about, section_title: e.target.value },
+                  })
+                }
+              />
+            </div>
             <div className="admin-field">
               <label htmlFor="about-year">Academic Year / Focus</label>
               <input
@@ -249,6 +382,19 @@ export function ContentManager({
             </div>
           </div>
           <div className="admin-field">
+            <label htmlFor="about-lead">Lead Statement</label>
+            <input
+              id="about-lead"
+              value={content.about.lead_statement}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  about: { ...content.about, lead_statement: e.target.value },
+                })
+              }
+            />
+          </div>
+          <div className="admin-field">
             <label htmlFor="about-intro">Personal Introduction</label>
             <textarea
               id="about-intro"
@@ -274,69 +420,295 @@ export function ContentManager({
               }
             />
           </div>
-          <button
-            type="button"
-            className="btn btn--primary"
-            disabled={savingSection === 'about'}
-            onClick={() => void saveSection('about')}
-          >
-            {savingSection === 'about' ? 'Saving...' : 'Save About Section'}
-          </button>
+          <div className="frame-editor__controls">
+            <label>
+              <input
+                type="checkbox"
+                checked={content.about.visible}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    about: { ...content.about, visible: e.target.checked },
+                  })
+                }
+              />{' '}
+              Section visible
+            </label>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={savingSection === 'about'}
+              onClick={() => void saveSection('about')}
+            >
+              {savingSection === 'about' ? 'Saving...' : 'Save About Section'}
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Skills Carousels */}
+      {/* 4. Skills Carousels (CRUD + Reorder + Visibility) */}
       <section className="admin-panel">
-        <h2 className="admin-panel__title">Skills Carousels</h2>
+        <div className="admin-header">
+          <h2 className="admin-panel__title">Skills Carousels</h2>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() =>
+              setContent({
+                ...content,
+                skills: {
+                  ...content.skills,
+                  groups: [
+                    ...content.skills.groups,
+                    {
+                      id: `group-${Date.now()}`,
+                      title: 'New Skill Group',
+                      direction: content.skills.groups.length % 2 === 0 ? 'left' : 'right',
+                      visible: true,
+                      items: [],
+                    },
+                  ],
+                },
+              })
+            }
+          >
+            + Add Skill Group
+          </button>
+        </div>
+
         <div className="admin-form">
           {content.skills.groups.map((group, idx) => (
-            <div key={group.id} className="admin-form-row">
-              <div className="admin-field">
-                <label htmlFor={`skill-title-${group.id}`}>Group {idx + 1} Title</label>
-                <input
-                  id={`skill-title-${group.id}`}
-                  value={group.title}
-                  onChange={(e) => {
-                    const next = [...content.skills.groups];
-                    next[idx] = { ...group, title: e.target.value };
-                    setContent({ ...content, skills: { groups: next } });
-                  }}
-                />
+            <div key={group.id} className="admin-stat">
+              <div className="admin-form-row">
+                <div className="admin-field">
+                  <label htmlFor={`skill-title-${group.id}`}>Group {idx + 1} Title</label>
+                  <input
+                    id={`skill-title-${group.id}`}
+                    value={group.title}
+                    onChange={(e) => {
+                      const next = [...content.skills.groups];
+                      next[idx] = { ...group, title: e.target.value };
+                      setContent({ ...content, skills: { ...content.skills, groups: next } });
+                    }}
+                  />
+                </div>
+                <div className="admin-field">
+                  <label htmlFor={`skill-items-${group.id}`}>Skills (comma-separated)</label>
+                  <input
+                    id={`skill-items-${group.id}`}
+                    value={group.items.join(', ')}
+                    onChange={(e) => {
+                      const next = [...content.skills.groups];
+                      next[idx] = {
+                        ...group,
+                        items: e.target.value
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      };
+                      setContent({ ...content, skills: { ...content.skills, groups: next } });
+                    }}
+                  />
+                </div>
               </div>
-              <div className="admin-field">
-                <label htmlFor={`skill-items-${group.id}`}>
-                  Skills (comma-separated)
+              <div className="frame-editor__controls" style={{ marginTop: '0.75rem' }}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={group.visible !== false}
+                    onChange={(e) => {
+                      const next = [...content.skills.groups];
+                      next[idx] = { ...group, visible: e.target.checked };
+                      setContent({ ...content, skills: { ...content.skills, groups: next } });
+                    }}
+                  />{' '}
+                  Visible
                 </label>
-                <input
-                  id={`skill-items-${group.id}`}
-                  value={group.items.join(', ')}
-                  onChange={(e) => {
-                    const next = [...content.skills.groups];
-                    next[idx] = {
-                      ...group,
-                      items: e.target.value
-                        .split(',')
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    };
-                    setContent({ ...content, skills: { groups: next } });
+                <button type="button" className="btn btn--ghost" onClick={() => moveSkillGroup(idx, -1)}>
+                  Move Up
+                </button>
+                <button type="button" className="btn btn--ghost" onClick={() => moveSkillGroup(idx, 1)}>
+                  Move Down
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={() => {
+                    const next = content.skills.groups.filter((_, i) => i !== idx);
+                    setContent({ ...content, skills: { ...content.skills, groups: next } });
                   }}
-                />
+                >
+                  Delete Group
+                </button>
               </div>
             </div>
           ))}
-          <button
-            type="button"
-            className="btn btn--primary"
-            disabled={savingSection === 'skills'}
-            onClick={() => void saveSection('skills')}
-          >
-            {savingSection === 'skills' ? 'Saving...' : 'Save Skills'}
-          </button>
+          <div className="frame-editor__controls">
+            <label>
+              <input
+                type="checkbox"
+                checked={content.skills.visible}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    skills: { ...content.skills, visible: e.target.checked },
+                  })
+                }
+              />{' '}
+              Skills section visible
+            </label>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={savingSection === 'skills'}
+              onClick={() => void saveSection('skills')}
+            >
+              {savingSection === 'skills' ? 'Saving...' : 'Save Skills'}
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Social Links & Direct Contact */}
+      {/* 5. Experience & Education Timeline */}
+      <section className="admin-panel">
+        <div className="admin-header">
+          <h2 className="admin-panel__title">Experience &amp; Education</h2>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => {
+              const blank: TimelineEntry = {
+                id: `entry-${Date.now()}`,
+                type: 'experience',
+                date_range: '2026',
+                role: 'Role / Degree',
+                organization: 'Organization',
+                bullets: [],
+                visible: true,
+              };
+              setContent({
+                ...content,
+                timeline: {
+                  ...content.timeline,
+                  entries: [...content.timeline.entries, blank],
+                },
+              });
+            }}
+          >
+            + Add Entry
+          </button>
+        </div>
+
+        <div className="admin-form">
+          {content.timeline.entries.map((entry, idx) => (
+            <div key={entry.id} className="admin-stat">
+              <div className="admin-form-row">
+                <div className="admin-field">
+                  <label>Role / Degree</label>
+                  <input
+                    value={entry.role}
+                    onChange={(e) => {
+                      const next = [...content.timeline.entries];
+                      next[idx] = { ...entry, role: e.target.value };
+                      setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                    }}
+                  />
+                </div>
+                <div className="admin-field">
+                  <label>Organization</label>
+                  <input
+                    value={entry.organization}
+                    onChange={(e) => {
+                      const next = [...content.timeline.entries];
+                      next[idx] = { ...entry, organization: e.target.value };
+                      setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                    }}
+                  />
+                </div>
+                <div className="admin-field">
+                  <label>Date Range</label>
+                  <input
+                    value={entry.date_range}
+                    onChange={(e) => {
+                      const next = [...content.timeline.entries];
+                      next[idx] = { ...entry, date_range: e.target.value };
+                      setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                    }}
+                  />
+                </div>
+              </div>
+              <div className="admin-form-row" style={{ marginTop: '0.75rem' }}>
+                <div className="admin-field">
+                  <label>Verification / External Link (optional)</label>
+                  <input
+                    value={entry.link ?? ''}
+                    onChange={(e) => {
+                      const next = [...content.timeline.entries];
+                      next[idx] = { ...entry, link: e.target.value || undefined };
+                      setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                    }}
+                  />
+                </div>
+              </div>
+              <div className="frame-editor__controls" style={{ marginTop: '0.75rem' }}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={entry.visible !== false}
+                    onChange={(e) => {
+                      const next = [...content.timeline.entries];
+                      next[idx] = { ...entry, visible: e.target.checked };
+                      setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                    }}
+                  />{' '}
+                  Visible
+                </label>
+                <button type="button" className="btn btn--ghost" onClick={() => moveTimelineEntry(idx, -1)}>
+                  Up
+                </button>
+                <button type="button" className="btn btn--ghost" onClick={() => moveTimelineEntry(idx, 1)}>
+                  Down
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={() => {
+                    const next = content.timeline.entries.filter((_, i) => i !== idx);
+                    setContent({ ...content, timeline: { ...content.timeline, entries: next } });
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+          <div className="frame-editor__controls">
+            <label>
+              <input
+                type="checkbox"
+                checked={content.timeline.enabled}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    timeline: { ...content.timeline, enabled: e.target.checked },
+                  })
+                }
+              />{' '}
+              Timeline section enabled
+            </label>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={savingSection === 'timeline'}
+              onClick={() => void saveSection('timeline')}
+            >
+              {savingSection === 'timeline' ? 'Saving...' : 'Save Timeline'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Social Links & Direct Contact */}
       <section className="admin-panel">
         <h2 className="admin-panel__title">Social Links &amp; Direct Contact</h2>
         <div className="admin-form">
@@ -376,25 +748,6 @@ export function ContentManager({
               />
             </div>
             <div className="admin-field">
-              <label htmlFor="soc-linktree">Linktree URL</label>
-              <input
-                id="soc-linktree"
-                type="url"
-                value={content.social_links.linktree_url ?? ''}
-                onChange={(e) =>
-                  setContent({
-                    ...content,
-                    social_links: {
-                      ...content.social_links,
-                      linktree_url: e.target.value || null,
-                    },
-                  })
-                }
-              />
-            </div>
-          </div>
-          <div className="admin-form-row">
-            <div className="admin-field">
               <label htmlFor="soc-email">Public Email</label>
               <input
                 id="soc-email"
@@ -411,22 +764,22 @@ export function ContentManager({
                 }
               />
             </div>
-            <div className="admin-field">
-              <label htmlFor="soc-prompt">Contact Prompt</label>
-              <input
-                id="soc-prompt"
-                value={content.social_links.contact_prompt}
-                onChange={(e) =>
-                  setContent({
-                    ...content,
-                    social_links: {
-                      ...content.social_links,
-                      contact_prompt: e.target.value,
-                    },
-                  })
-                }
-              />
-            </div>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="soc-prompt">Contact Prompt</label>
+            <input
+              id="soc-prompt"
+              value={content.social_links.contact_prompt}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  social_links: {
+                    ...content.social_links,
+                    contact_prompt: e.target.value,
+                  },
+                })
+              }
+            />
           </div>
           <button
             type="button"

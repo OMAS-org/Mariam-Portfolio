@@ -43,17 +43,35 @@ export interface ProjectRecord {
   updated_at: string;
 }
 
+export interface CertificateRecord {
+  id: string;
+  title: string;
+  issuer: string;
+  category: string;
+  issue_date: string | null;
+  description: string | null;
+  file_url: string;
+  preview_url: string | null;
+  verification_url: string | null;
+  is_featured: boolean;
+  is_published: boolean;
+  sort_order: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface SkillGroup {
   id: string;
   title: string;
   direction: 'left' | 'right';
   slow?: boolean;
+  visible?: boolean;
   items: string[];
 }
 
 export interface TimelineEntry {
   id: string;
-  type: 'experience' | 'education' | 'activity' | 'certificate';
+  type: 'experience' | 'education' | 'activity' | 'certificate' | 'training' | 'volunteering';
   date_range: string;
   role: string;
   organization: string;
@@ -61,10 +79,33 @@ export interface TimelineEntry {
   bullets: string[];
   stack?: string[];
   link?: string;
+  visible?: boolean;
+}
+
+export interface NavItemConfig {
+  id: string;
+  label: string;
+  visible: boolean;
 }
 
 export interface PortfolioContentData {
+  general: {
+    display_name: string;
+    short_name: string;
+    site_title: string;
+    site_description: string;
+    robots_index: boolean;
+  };
+  intro: {
+    enabled: boolean;
+    welcome_label: string;
+    headline: string;
+    invitation_text: string;
+    cta_label: string;
+    matrix_density: 'low' | 'medium' | 'high';
+  };
   hero: {
+    visible: boolean;
     status_badge: string;
     headline: string;
     rotator_phrases: string[];
@@ -72,10 +113,13 @@ export interface PortfolioContentData {
     portrait_url: string | null;
     portrait_alt: string | null;
     slips: string[];
+    primary_cta_label: string;
     cv_url: string | null;
     cv_public_approved: boolean;
   };
   about: {
+    visible: boolean;
+    section_title: string;
     lead_statement: string;
     academic_year: string | null;
     languages: string | null;
@@ -83,7 +127,14 @@ export interface PortfolioContentData {
     interests_and_goals: string;
   };
   skills: {
+    visible: boolean;
     groups: SkillGroup[];
+  };
+  certificates: {
+    visible: boolean;
+    section_title: string;
+    section_aside: string;
+    cta_label: string;
   };
   social_links: {
     linkedin_url: string | null;
@@ -96,10 +147,35 @@ export interface PortfolioContentData {
     enabled: boolean;
     entries: TimelineEntry[];
   };
+  branding: {
+    logo_url: string;
+    primary_color: string;
+    secondary_color: string;
+    default_theme: 'light' | 'dark';
+  };
+  navigation: {
+    items: NavItemConfig[];
+  };
+  seo: {
+    og_title: string;
+    og_description: string;
+    og_image_url: string | null;
+  };
   footer: {
     identity_line: string;
     meta_note: string;
   };
+}
+
+export interface MediaAssetRecord {
+  id: string;
+  file_name: string;
+  folder: string;
+  mime_type: string;
+  size_bytes: number;
+  storage_path: string;
+  public_url: string;
+  created_at: string;
 }
 
 export interface AdminUserRecord {
@@ -115,7 +191,8 @@ export type AnalyticsEventType =
   | 'page_view'
   | 'section_view'
   | 'project_click'
-  | 'social_click';
+  | 'social_click'
+  | 'certificate_click';
 
 export interface AnalyticsEventRecord {
   id: string;
@@ -134,4 +211,5 @@ export interface AnalyticsDailyAggregate {
   section_views: number;
   project_clicks: number;
   social_clicks: number;
+  certificate_clicks: number;
 }

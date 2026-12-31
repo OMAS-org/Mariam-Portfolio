@@ -60,6 +60,10 @@ export function AnalyticsClientView({ initialOverview }: AnalyticsClientViewProp
           <div className="admin-stat__label">Social Clicks</div>
           <div className="admin-stat__value">{overview.totalSocialClicks}</div>
         </div>
+        <div className="admin-stat">
+          <div className="admin-stat__label">Certificate Clicks</div>
+          <div className="admin-stat__value">{overview.totalCertificateClicks}</div>
+        </div>
       </div>
 
       <AnalyticsCharts overview={overview} />

@@ -133,53 +133,12 @@ export function ProjectsSection({ projects, framingByKey, githubUrl }: ProjectsS
           <h2 className="section-title" id="projects-title">
             Projects
           </h2>
-          <p className="section-aside">
-            Real, verified work only. Each card displays media, title, concise metadata, and action buttons for verified destinations.
-          </p>
         </header>
 
         {isEmpty ? (
-          <>
-            <div className="specimen-banner">
-              <strong>Awaiting published projects</strong>
-              <span>
-                No projects have been published yet. Add real projects from the Admin Dashboard once Mariam supplies them.
-              </span>
-            </div>
-
-            <article className="paper-card project-featured" aria-labelledby="featured-placeholder-title">
-              <figure className="specimen-art project-featured__media">
-                <div className="specimen-art__frame">
-                  <span className="specimen-art__num">01</span>
-                  <span>
-                    Project image
-                    <br />
-                    [CONTENT NEEDED]
-                  </span>
-                </div>
-              </figure>
-              <div className="project-featured__body">
-                <p className="project-index">Featured · 01</p>
-                <h3 className="project-title" id="featured-placeholder-title">
-                  [CONTENT NEEDED] Project title
-                </h3>
-                <dl className="project-meta">
-                  <div>
-                    <dt>Role</dt>
-                    <dd>[CONTENT NEEDED]</dd>
-                  </div>
-                  <div>
-                    <dt>Stack</dt>
-                    <dd>[CONTENT NEEDED]</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>[CONTENT NEEDED]</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-          </>
+          <div className="paper-card" style={{ padding: '2rem' }}>
+            <p className="admin-subtitle">No published projects are available right now.</p>
+          </div>
         ) : (
           <>
             {featured.map((project, idx) => (
